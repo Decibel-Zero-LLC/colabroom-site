@@ -625,11 +625,12 @@
     You can call the people in a room. A call runs through
     <strong style="color: var(--text)">LiveKit</strong>, a service that carries
     the sound and the picture between the phones and browsers in the call
-    while it is on. Calls are never recorded: we never ask LiveKit to record
-    one, and the permission the app is given to join a call does not include
+    while it is on. CoLabRoom never records calls: we never ask LiveKit to record one, and the permission the app is given to join a call does not include
     recording. When a call has a song up, you can choose Record me to record
     your own part on your own phone; that is a take on the song like any
-    other. LiveKit is told who is in a call by an account identifier, a
+    other. Your phone's microphone hears the room, so a take can pick up
+    other voices on the call, and the others on the call are not always
+    shown that you are recording. LiveKit is told who is in a call by an account identifier, a
     random label for that run of the app, and the display name you chose,
     so the people in it can see who is talking. Like any service that
     carries a call, it also sees each phone's network address.
