@@ -1371,7 +1371,7 @@
 
   <h2>Backups, and the jobs that look after the app</h2>
   <div class="table">
-    <div class="row"><span class="who">Backblaze B2</span><span>Every night we copy our database's tables, and the recordings, takes, separated parts, voice notes, room pictures and song covers in our file storage, to Backblaze B2, a storage service, where the copies are kept encrypted. Each copy is locked against being changed or deleted for at least thirty days. Copies more than sixty days old can then be removed, and we remove them by hand. So something you delete can stay in a backup copy for at least sixty days, and longer until we clear old copies. The copies are there to put things back if they are lost; nothing in the app reads them.</span></div>
+    <div class="row"><span class="who">Backblaze B2</span><span>Every night we copy our database's tables, and the recordings, takes, separated parts, voice notes, room pictures and song covers in our file storage, to Backblaze B2, a storage service, where the copies are kept encrypted. Each copy is locked against being changed or deleted for at least thirty days. Copies more than sixty days old can then be removed; none has been removed yet. So something you delete can stay in a backup copy for at least sixty days, and longer until we clear old copies. The copies are there to put things back if they are lost; nothing in the app reads them.</span></div>
     <div class="row"><span class="who">GitHub</span><span>Our scheduled jobs run on GitHub Actions, GitHub's computers. They read our database to tidy and to count, among them: taking each new take's fingerprint, which reads its file on GitHub's computers and keeps nothing there, deleting the old records of each run of the app, the weekly totals, whether a Help question or a report is waiting, the error check described under “Feedback and diagnostics”, removing files a deleted song, room or account left behind, putting away separated parts nobody plays, building the pages of this website, and the nightly backup, which passes everything it copies through GitHub's computers on its way to Backblaze. The backup writes only counts to GitHub's logs and keeps no copy there.</span></div>
   </div>
 
@@ -1582,7 +1582,11 @@
     brought in line with this page; until a build with that change reaches
     you, this page and the date above are the ones to trust.
   </p>
-    <p>
+      <p>
+    26 November 2026: backups. This page said we remove old backup copies
+    by hand. None has been removed yet.
+  </p>
+  <p>
     26 November 2026: corrections to match the app. Under 18, an adult in
     your rooms can message you one to one only once you choose them, the
     know-them question and the week's wait cover every adult there you have
