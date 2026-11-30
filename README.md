@@ -56,7 +56,9 @@ What is in here:
   holds all of that.
 - `assets/` — compressed original campaign images and their provenance.
 - `tools/build_public_pages.py` — the nightly job that writes a page per
-  showcased song and discoverable musician, and `sitemap-pages.xml` for them.
+  showcased song and per musician whose page stands (their own yes in the
+  app, or a page kept from before that yes existed; migration 0414), and
+  `sitemap-pages.xml` for them.
 
 The division of labour with the app is fixed and should not be relitigated:
 **the app is the product, this site is the index.** Nothing on

@@ -17,7 +17,15 @@
 #   name gets no page under the new name, and the old page comes down.
 #
 # What happens to these two pages is a separate decision for the owner.
-# When the app's choice is live, this file and its check are removed and the
-# database decides again.
+#
+# Once the server has migration 0414 (CoLabRoom-Flutter), the app's choice is
+# live and the database decides again: build_public_pages.py sees
+# web_pages_need_their_own_yes and stops picking pages from this list. 0414
+# keeps each page here as a standing yes at the same address, so both stay
+# up for as long as their person stays listed and leaves the page on; a
+# person who turned the page on in the app gets one too. While this file
+# exists, every person's page still asks not to be indexed and none is in
+# sitemap-pages.xml. Taking that away is the owner's decision, made by
+# removing this file and the tests that hold it.
 bam-98ecbf44
 taylor-e01fede7
