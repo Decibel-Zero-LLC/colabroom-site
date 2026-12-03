@@ -21,7 +21,7 @@
   var received = $('received'), reference = $('reference');
   if (!form) return;
 
-  // What each refusal means, in words. [Taylor: wording] for all of them.
+  // What each refusal means, in words.
   var SAID = {
     what: 'Give a link to it, or say where it is in the app.',
     attest: 'Tick the statement above your name.',

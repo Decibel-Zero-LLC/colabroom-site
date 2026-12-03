@@ -119,9 +119,10 @@ class TakeItDownTests(unittest.TestCase):
             with self.subTest(reason=reason):
                 self.assertRegex(script, r"\b%s: '" % reason)
 
-    def test_placeholders_are_marked_for_taylor(self):
-        markup = (ROOT / "take-it-down.html").read_text()
-        self.assertGreaterEqual(markup.count("[Taylor: wording]"), 5)
+    def test_no_wording_placeholder_is_left(self):
+        for name in ("take-it-down.html", "take-it-down.js"):
+            with self.subTest(file=name):
+                self.assertNotIn("[Taylor: wording]", (ROOT / name).read_text())
 
     def test_sitemap_includes_the_page_once(self):
         tree = ET.parse(ROOT / "sitemap.xml")

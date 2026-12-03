@@ -276,18 +276,20 @@
 
   <h1>Remove an intimate image</h1>
 
-  <p class="notice">[Taylor: wording] Who this page is for: anybody, on
-    CoLabRoom or not, asking us to remove an intimate picture or video of
-    them, real or faked, shared here without their consent, or somebody
-    acting for them. What we do: hide it from everybody as soon as a
-    complete request arrives, and remove it within 48 hours.</p>
+  <p class="notice">Use this page to ask us to remove an intimate picture or
+    video of you, real or faked, shared on CoLabRoom without your consent.
+    You don't need an account, and someone acting for you can ask. When a
+    complete request arrives, what it names is hidden from everybody, its
+    owner included. A person reviews every request and removes what it
+    names within 48 hours.</p>
 
   <form id="ask" novalidate>
     <h2>What should come down</h2>
     <div class="field">
       <label for="address">Link to it</label>
       <input type="url" id="address" name="address" maxlength="2000" autocomplete="off" inputmode="url">
-      <p class="hint">[Taylor: wording] how to copy the link (Share, then Copy link).</p>
+      <p class="hint">Paste the address from your browser, or a link copied
+        from the app. If you have no link, say where it is below.</p>
     </div>
     <div class="field">
       <label for="where">Or where it is in the app</label>
@@ -322,13 +324,14 @@
 
     <h2>Your signature</h2>
     <label class="choice"><input type="checkbox" id="attests" name="attests">
-      <span>[Taylor: wording] the requester's statement that, in good faith,
-        the picture or video was shared without the consent of the person
-        shown, and that this request is accurate.</span></label>
+      <span>I believe in good faith that this picture or video was shared
+        without the consent of the person shown, and what I have written
+        here is true.</span></label>
     <div class="field">
       <label for="signature">Your full name</label>
       <input type="text" id="signature" name="signature" maxlength="200" autocomplete="name" required>
-      <p class="hint">[Taylor: wording] typing your name signs this request; no ID is asked for.</p>
+      <p class="hint">Typing your name signs this request. We don't ask for
+        ID.</p>
     </div>
 
     <p class="problem" id="problem" role="alert" hidden></p>
@@ -338,16 +341,20 @@
   <section class="received" id="received" hidden tabindex="-1">
     <h2>Received</h2>
     <p>Your reference: <span class="reference" id="reference"></span></p>
-    <p>[Taylor: wording] what happens next, and that we answer at the email
-      given.</p>
+    <p>Keep this number. We don't send a receipt by email.</p>
+    <p>If we could find what you named, it is already hidden from everybody.
+      If not, a person looks for it. A person reviews your request, removes
+      what it names within 48 hours, and writes to you at the email you
+      gave. Quote your reference number if you write to us.</p>
   </section>
 
   <h2>Other ways to ask</h2>
-  <p>You can also write to
-    <a href="mailto:hotline@colabroom.com">hotline@colabroom.com</a>.
-    [Taylor: wording] in the app, Report on the picture, then the reason
+  <p>In the app, choose Report on the picture, song or cover, then
     “An intimate picture or video of me, real or faked, shared without my
-    consent”.</p>
+    consent”. Or write to
+    <a href="mailto:hotline@colabroom.com">hotline@colabroom.com</a> with
+    where it is, who you are to the person shown, and your name as your
+    signature. Please don't attach the image.</p>
   <p>If a child is in danger, see <a href="/child-safety.html">Child safety</a>.</p>
 
 </main>
