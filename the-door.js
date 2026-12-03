@@ -45,6 +45,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('ask'), pw = $('pw'), go = $('go'), see = $('see'), said = $('said'), aside = $('aside');
+  var agree = $('agree');
   var ways = $('ways'), ios = $('ios'), android = $('android');
   var line = $('line'), nameEl = $('name'), sign = $('sign'), floorEl = $('floor');
   var canvas = $('fog');
@@ -1277,6 +1278,15 @@
       return;
     }
     pw.removeAttribute('aria-invalid');
+    // The tick is the tester's yes to the Terms (legal decisions A14, L2170):
+    // nothing is asked of the door without it.
+    if (!agree.checked) {
+      agree.setAttribute('aria-invalid', 'true');
+      say('Tick the box to come in.');
+      agree.focus();
+      return;
+    }
+    agree.removeAttribute('aria-invalid');
     say('');
     busyNow(true);
     setState('checking');           // the house lights go down
@@ -1328,6 +1338,10 @@
     wake();
     if (said.textContent) { say(''); pw.removeAttribute('aria-invalid'); }
     if (state === 'wrong') { if (back) { cancel(back); back = null; } setState('waiting'); }
+  });
+
+  agree.addEventListener('change', function () {
+    if (agree.checked && agree.getAttribute('aria-invalid')) { agree.removeAttribute('aria-invalid'); say(''); }
   });
 
   see.addEventListener('click', function () {
@@ -1429,7 +1443,7 @@
     var lamps = parseFloat(arg('lamps') || '0') || 0;
     lampClock = lamps;
     var t = parseFloat(arg('t') || '0') || 0;
-    var submit = function () { pw.value = 'backstage'; form.dispatchEvent(new Event('submit', { cancelable: true })); };
+    var submit = function () { pw.value = 'backstage'; agree.checked = true; form.dispatchEvent(new Event('submit', { cancelable: true })); };
     advance(1.5);
     if (shot === 'checking') { submit(); advance(0.9 + t); }
     else if (shot === 'wrong' || shot === 'closed' || shot === 'locked') {

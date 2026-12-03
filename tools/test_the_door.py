@@ -24,13 +24,16 @@ STILLS = [ROOT / 'assets' / 'the-door' / ('%s-%s.webp' % (state, cut))
 
 # Every word a visitor can be shown or read aloud. Adding one is a decision.
 SEEN = {'CoLab', 'Room', 'Where music lives.', 'Password', 'Come in',
-        'iPhone', 'Android', 'This page needs JavaScript.'}
+        'iPhone', 'Android', 'This page needs JavaScript.',
+        'This is a test version. Coming in means you agree to our', 'Terms',
+        ', including keeping unreleased features to yourself.',
+        'Remove an intimate image'}
 SAID = {'You’re in.', 'Where music lives.', 'The password first.',
         'Not that one. Try again.', 'The doors are closed for now.',
         'The door didn’t answer. Try again.', 'Too many tries. Try again later.',
         'Too many tries. Try again after ', 'The password again.', 'One moment.',
         'Show password', 'Hide password', 'Get CoLabRoom for iPhone',
-        'Get CoLabRoom for Android'}
+        'Get CoLabRoom for Android', 'Tick the box to come in.'}
 
 
 def text(path):
@@ -142,17 +145,30 @@ class TheDoorTest(unittest.TestCase):
         for shared in ('count.js', 'site-menu.js', 'atmosphere', 'chrome.css', 'site.css', '<footer', 'class="pages"'):
             self.assertNotIn(shared, body)
         links = [a for tag, a in self.page.tags if tag == 'a']
-        self.assertEqual(sorted(a.get('id') for a in links), ['android', 'ios'])
-        for a in links:
+        ways = [a for a in links if a.get('id')]
+        self.assertEqual(sorted(a.get('id') for a in ways), ['android', 'ios'])
+        for a in ways:
             self.assertEqual(a.get('href'), '#')
             self.assertEqual(a.get('rel'), 'noopener noreferrer')
+        # Besides the two ways in, only the Terms the tick agrees to and the
+        # take-down page every page carries (legal decisions A14, A15).
+        self.assertEqual(sorted(a.get('href') for a in links if not a.get('id')),
+                         ['/take-it-down.html', '/terms.html#test-builds'])
+
+    def test_coming_in_needs_the_tick(self):
+        tags = self.page.tags
+        boxes = [a for t, a in tags if t == 'input' and a.get('type') == 'checkbox']
+        self.assertEqual([a.get('id') for a in boxes], ['agree'])
+        self.assertIn(('label', {'class': 'agree', 'for': 'agree'}), tags)
+        js = self.script
+        self.assertLess(js.index('if (!agree.checked)'), js.index('ask(pw.value'))
 
     def test_every_file_it_loads_is_this_site_s_own(self):
         for tag, name, url in self.page.urls:
             with self.subTest(url=url):
                 self.assertNotRegex(url, r'^(?:[a-z][a-z0-9+.-]*:|//)', 'an outside address')
                 if url != '#':
-                    self.assertTrue((ROOT / url.lstrip('/')).is_file(), url)
+                    self.assertTrue((ROOT / url.lstrip('/').split('#')[0]).is_file(), url)
         for url in re.findall(r'url\(\s*["\']?([^"\')]+)', text(STYLE)):
             with self.subTest(url=url):
                 self.assertNotRegex(url, r'^(?:[a-z][a-z0-9+.-]*:|//)')
@@ -208,7 +224,8 @@ class TheDoorTest(unittest.TestCase):
         kept = re.findall(r'sessionStorage\.setItem\(([^;]+)\);', js)
         self.assertEqual(kept, ['KEPT, JSON.stringify({ ios_url: links.ios_url, android_url: links.android_url, at: keptAt })'])
         self.assertIn("pw.value = '';", js)
-        field = [a for tag, a in self.page.tags if tag == 'input']
+        # The one field that takes words; the only other input is the tick.
+        field = [a for tag, a in self.page.tags if tag == 'input' and a.get('type') != 'checkbox']
         self.assertEqual(len(field), 1)
         self.assertEqual(field[0].get('type'), 'password')
         self.assertEqual(field[0].get('autocomplete'), 'off')
