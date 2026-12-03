@@ -403,16 +403,21 @@ class PagesFollowTheirOwnYesTest(NewPeoplePagesArePausedTest):
         self.assertEqual(self.pages(), sorted(n + '.html' for n in names))
 
     def test_somebody_who_said_yes_gets_a_page_kept_out_of_search(self):
+        # The app's switch says only "Anybody can open it", with no search
+        # clause, while the hold file exists. The kept pages stay in search
+        # (18 November 2026, the owner's decision).
         self.by_yes = True
         self.people = [self.row(self.kept_id, self.kept_name),
                        self.row(self.new_id, self.new_name)]
         log = self.run_job()
         new_slug = generator.slug(self.new_name, self.new_id)
         self.assertEqual(self.pages(), sorted([self.kept_slug + '.html', new_slug + '.html']))
-        for name in self.pages():
-            markup = (self.site / 'musician' / name).read_text(encoding='utf-8')
-            self.assertIn(NOINDEX_TAG, markup)
-        self.assertNotIn('musician/', self.sitemap())
+        new_page = (self.site / 'musician' / (new_slug + '.html')).read_text(encoding='utf-8')
+        self.assertIn(NOINDEX_TAG, new_page)
+        kept_page = (self.site / 'musician' / (self.kept_slug + '.html')).read_text(encoding='utf-8')
+        self.assertNotIn(NOINDEX_TAG, kept_page)
+        self.assertNotIn('/musician/%s.html' % new_slug, self.sitemap())
+        self.assertIn('/musician/%s.html' % self.kept_slug, self.sitemap())
         self.assertIn('people: by their own yes', log)
         self.assertNotIn('held:', log)
 

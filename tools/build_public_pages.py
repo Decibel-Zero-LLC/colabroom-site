@@ -287,7 +287,7 @@ def postal_address(city):
     return {'@type': 'PostalAddress', 'addressLocality': city}
 
 
-def musician_page(row):
+def musician_page(row, searchable=True):
     name = row.get('display_name') or 'Somebody'
     plays = [p for p in (row.get('plays') or []) if p]
     sounds = [s for s in (row.get('sounds_like') or []) if s]
@@ -351,7 +351,7 @@ def musician_page(row):
         url=url,
         og_type='profile',
         schema=schema,
-        robots='',
+        robots='' if searchable else NOINDEX,
     )
 
 
@@ -405,7 +405,10 @@ KEPT_MUSICIANS_REAL = KEPT_MUSICIANS
 # The hold stops NEW people's pages. The pages that stay are in search again
 # since 18 November 2026 (the owner's decision, with the written yes of the
 # person the other page is about): no robots tag, and each is listed in
-# sitemap-pages.xml. NOINDEX stays here for the day a page must come out.
+# sitemap-pages.xml. A page made by its own yes on a server with 0414 stays
+# out of search while this file exists: the app's switch says only "Anybody
+# can open it", with no search clause (lib/domain/public_by_default.dart), so
+# it carries NOINDEX and is left out of sitemap-pages.xml.
 NOINDEX = '\n<meta name="robots" content="noindex">'
 
 
@@ -453,13 +456,16 @@ def main():
             written += 1
 
     for row in people:
-        url, markup = musician_page(row)
+        url, _ = musician_page(row)
         relative = url[len(ORIGIN) + 1:]
         if not by_yes and relative not in kept:
             held += 1
             continue
+        searchable = relative in kept or not people_pages_held()
+        url, markup = musician_page(row, searchable=searchable)
         keep_people.add(relative)
-        urls.append(url)
+        if searchable:
+            urls.append(url)
         if write(site, url, markup):
             written += 1
 
