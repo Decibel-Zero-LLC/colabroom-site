@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="What CoLabRoom collects and what it does not: where a recording goes when it is analysed, who in a room can see what, what the free chord tool keeps, and how to delete all of it.">
+<meta name="description" content="What CoLabRoom collects and what it does not: where a recording goes when it is analysed, who in a room can see what, what the free chord tool keeps, and how to delete it.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=20261118-look">
@@ -223,7 +223,7 @@
 
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated November 18, 2026</p>
+  <p class="updated">Last updated November 26, 2026</p>
 
   <p class="notice">
     CoLabRoom is published by <strong style="color: var(--text)">Decibel Zero LLC</strong>
@@ -552,7 +552,7 @@
     everybody you share a room with, and your connections who are on a
     song with you. A door opened at a place is shown only to the people
     checked in there who already play with you in a room or on a song. A
-    room made at a door does not count for this unless its owner kept it.
+    room made at a door does not count for this.
   </p>
   <p>
     Somebody who can see your door can knock. We store who knocked, when,
@@ -570,12 +570,11 @@
     in, and keep that for as long as the room exists, even after either
     account is deleted. The room goes by itself when the door's time is
     over, unless it holds a song, a set or a picture, or its owner keeps it.
-    The person let in can ask to keep it; the ask is stored for as long as
-    the room exists, and cannot be taken back. The versions of the app
-    people have today do not yet offer that ask. Only the person whose door
-    it was can keep the room. Keeping it makes everybody in it each other's
-    people: you can message each other, see when the other is here, see
-    each other's page and see each other's door. The first time the owner
+    The person let in can ask to keep it, and can take the ask back; the
+    ask is stored for as long as the room exists. Only the person whose door
+    it was can keep the room. Keeping it does not make anybody in it each
+    other's people: it is a room you share, and you can leave it, or block
+    anyone, at any time. The first time the owner
     keeps it, the others in the room, except anybody blocked with the
     owner, are told with a card in their inbox that makes no sound; they
     are not asked first. A room that stays only because it holds a song, a
@@ -626,11 +625,12 @@
     You can call the people in a room. A call runs through
     <strong style="color: var(--text)">LiveKit</strong>, a service that carries
     the sound and the picture between the phones and browsers in the call
-    while it is on. Calls are never recorded: we never ask LiveKit to record
-    one, and the permission the app is given to join a call does not include
+    while it is on. CoLabRoom never records calls: we never ask LiveKit to record one, and the permission the app is given to join a call does not include
     recording. When a call has a song up, you can choose Record me to record
     your own part on your own phone; that is a take on the song like any
-    other. LiveKit is told who is in a call by an account identifier, a
+    other. Your phone's microphone hears the room, so a take can pick up
+    other voices on the call, and the others on the call are not always
+    shown that you are recording. LiveKit is told who is in a call by an account identifier, a
     random label for that run of the app, and the display name you chose,
     so the people in it can see who is talking. Like any service that
     carries a call, it also sees each phone's network address.
@@ -1371,7 +1371,7 @@
 
   <h2>Backups, and the jobs that look after the app</h2>
   <div class="table">
-    <div class="row"><span class="who">Backblaze B2</span><span>Every night we copy our database's tables, and the recordings, takes, separated parts, voice notes, room pictures and song covers in our file storage, to Backblaze B2, a storage service, where the copies are kept encrypted. Each copy is locked against being changed or deleted for at least thirty days. Copies more than sixty days old can then be removed, and we remove them by hand. So something you delete can stay in a backup copy for at least sixty days, and longer until we clear old copies. The copies are there to put things back if they are lost; nothing in the app reads them.</span></div>
+    <div class="row"><span class="who">Backblaze B2</span><span>Every night we copy our database's tables, and the recordings, takes, separated parts, voice notes, room pictures and song covers in our file storage, to Backblaze B2, a storage service, where the copies are kept encrypted. Each copy is locked against being changed or deleted for at least thirty days. Old copies are removed automatically each week: something you delete leaves our backups once more than sixty days have passed since a complete nightly copy first found it gone, or later if nightly copies fail. Nothing under a lock or a legal hold is removed. The copies are there to put things back if they are lost; nothing in the app reads them.</span></div>
     <div class="row"><span class="who">GitHub</span><span>Our scheduled jobs run on GitHub Actions, GitHub's computers. They read our database to tidy and to count, among them: taking each new take's fingerprint, which reads its file on GitHub's computers and keeps nothing there, deleting the old records of each run of the app, the weekly totals, whether a Help question or a report is waiting, the error check described under “Feedback and diagnostics”, removing files a deleted song, room or account left behind, putting away separated parts nobody plays, building the pages of this website, and the nightly backup, which passes everything it copies through GitHub's computers on its way to Backblaze. The backup writes only counts to GitHub's logs and keeps no copy there.</span></div>
   </div>
 
@@ -1494,8 +1494,8 @@
     <li>Close your door, say you have left a place on Here tonight, or take your song off an Open Mic Night list, at any time.</li>
     <li>
       Delete your account from <strong style="color: var(--text)">Account → Delete account</strong>.
-      In our database this is immediate and permanent, and has no recovery
-      window — see the
+      The app gives you six seconds to undo it. After that, in our database
+      this is immediate and permanent, and has no recovery window — see the
       account-deletion details on the <a href="/#beta">CoLabRoom home page</a>
       for exactly what it removes, including what happens to rooms you own.
       It also deletes every message you sent, in rooms and to people, your
@@ -1524,11 +1524,15 @@
     below start; we see it on our review desk.
   </p>
   <p>
-    An existing account found to be under 13, from that answer or any other
-    way, is paused at once, and the account stops working as soon as we
-    learn of it. Within 14 days we delete it and everything the child put on
-    CoLabRoom, including takes and words in other people's rooms; the people
-    in those rooms see only that a part was removed. If it may be a mistake,
+    An existing account found to be under 13 from that answer is paused
+    at once. If we learn it another way, we stop the account working as
+    soon as we can. Within 14 days we delete it and what the child put on
+    CoLabRoom, including takes and words in other people's rooms, and close
+    any room the child owned; the people in those rooms see only that a
+    part was removed. Three things stay, with no name on them: a line in
+    our records that an account was removed, the child's share on a split
+    sheet draft, and the words worked out from a recording, which are kept
+    by the recording's fingerprint as “Analysis” says. If it may be a mistake,
     support can hold the deletion while it looks into the account, and
     nothing is deleted while it does. Copies in our backups
     go as “Backups” says. A parent who thinks their child has an account, or
@@ -1544,11 +1548,18 @@
     your own people's songs, newest first, chosen by nothing we know about
     you. We never send a notification to anyone under 18 between midnight
     and 6 am where they are; an account that has not said its age is held
-    the same way. Anybody can be invited into a room by email or
-    with a code. Under 18, when the invitation comes from an adult you have
-    not worked with, the app asks first whether you know them in real life,
-    and for a week after you join, messages and calls with just the two of
-    you wait; the room thread works. A room can be handed to you from the age of
+    the same way. Anybody can be invited into a room by email, with a
+    code or in the app. Under 18, when you join a room or a song, the app
+    asks first whether you know the adults there you have not worked with,
+    and for a week after you join, messages and calls between you and each
+    of them wait; the room thread works. After that, an adult can message
+    you one to one only if you chose them, and the same choice decides
+    whether they see when you are here and see your door. Whoever invited
+    you counts as chosen. The newest version of the app asks you about
+    anybody else, and you can change your answer; until your app asks,
+    only the person who invited you can. We keep each answer, yes or no,
+    and when you gave it, until either account is deleted. Nobody under 18
+    can join a room made at a door. A room can be handed to you from the age of
     13, and a room's picture has no age rule. Under 18, you can open your
     door, but it is
     shown only to people who already play with you, as “Your door” says. You
@@ -1571,6 +1582,26 @@
     brought in line with this page; until a build with that change reaches
     you, this page and the date above are the ones to trust.
   </p>
+      <p>
+    26 November 2026: backups. This page said we remove old backup copies
+    by hand. None has been removed yet.
+  </p>
+  <p>
+    26 November 2026: corrections to match the app. Under 18, an adult in
+    your rooms can message you one to one only once you choose them, the
+    know-them question and the week's wait cover every adult there you have
+    not worked with, and nobody under 18 can join a room made at a door.
+    Keeping a room made at a door makes nobody each other's people, and an
+    ask to keep one can be taken back. CoLabRoom never records calls, but a
+    take recorded during one can pick up other voices. After an account
+    found to be under 13 is deleted, three records with no name on them
+    stay.     Account deletion waits six seconds for Undo.
+  </p>
+  <p>
+    26 November 2026: old backup copies are now removed automatically,
+    about sixty days after a nightly copy first finds something gone.
+  </p>
+
   <p>
     20 October 2026: teams. A team is a room with a leader and its chairs;
     this page now says what a team records (who made it, who sits where,
@@ -1676,6 +1707,7 @@
     <span>CoLabRoom · Where music lives. · A songwriting and band app for musicians. · <a href="/child-safety.html">Child safety</a> · © 2026 <a href="https://decibelzerollc.com">Decibel Zero LLC</a></span>
     <span class="sp"></span>
     <a href="/#beta">Account deletion</a>
+    <a href="/terms.html#intimate-images">Remove an intimate image</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="copyright.html">Copyright</a>
