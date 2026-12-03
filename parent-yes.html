@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>CoLabRoom</title>
+<meta property="og:site_name" content="CoLabRoom">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -48,8 +49,8 @@
     border-radius: 20px;
     text-align: center;
   }
-  .mark { font-family: var(--display); color: var(--muted); letter-spacing: .04em; margin: 0 0 20px; }
-  h1 { font-family: var(--display); color: var(--text); font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
+  .mark { font-family: var(--display); color: var(--muted); font-size: 1rem; font-weight: 400; letter-spacing: .04em; margin: 0 0 20px; }
+  h2 { font-family: var(--display); color: var(--text); font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
   p { margin: 0 0 20px; }
   button {
     font: 600 1rem var(--display);
@@ -69,33 +70,33 @@
 </head>
 <body>
 <main>
-  <p class="mark">CoLabRoom</p>
+  <h1 class="mark">CoLabRoom</h1>
 
   <section id="ask-yes" hidden>
-    <h1>Music lessons on CoLabRoom</h1>
-    <p>Lessons happen in a private room with their teacher, and you can join any lesson.</p>
+    <h2>Music lessons on CoLabRoom</h2>
+    <p>Lessons happen in a room for them and their teacher. The teacher can invite you into it, and then you can join any lesson.</p>
     <button type="button" id="say-yes">Yes, they can take lessons</button>
   </section>
 
   <section id="ask-back" hidden>
-    <h1>Take your yes back</h1>
+    <h2>Take your yes back</h2>
     <p>Lessons stop at once, and we forget your email.</p>
     <button type="button" id="take-back">Take my yes back</button>
   </section>
 
   <section id="said-yes" hidden>
-    <h1>Thank you</h1>
+    <h2>Thank you</h2>
     <p><span id="student"></span> can take lessons now.</p>
     <p><a id="back-link" href="#">Changed your mind? Take your yes back</a></p>
   </section>
 
   <section id="taken-back" hidden>
-    <h1>Your yes is taken back</h1>
+    <h2>Your yes is taken back</h2>
     <p>We have forgotten your email.</p>
   </section>
 
   <section id="problem" hidden>
-    <h1>That link did not open</h1>
+    <h2>That link did not open</h2>
     <p id="problem-words">That link is not complete. Open it from the email.</p>
   </section>
 </main>

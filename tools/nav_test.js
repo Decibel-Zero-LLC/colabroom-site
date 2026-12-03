@@ -58,6 +58,11 @@ const OUTSIDE = new Set([
   // footer (nothing leads to it and it leads nowhere), nor the shared
   // atmosphere and counters. tools/test_the_door.py holds it to its own rules.
   'test.html',
+  // The parent's page for teen lessons (colabroom.com/parent-yes): noindex,
+  // reached only from the one email a parent is sent, with its key after the
+  // '#'. Like the door it carries no nav, footer, atmosphere or counter, so
+  // nothing on it can carry the key anywhere else.
+  'parent-yes.html',
 ]);
 
 async function pages(folder = '') {

@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 OUTSIDE = {'terms.html', 'privacy.html', 'child-safety.html', 'copyright.html',
-           'take-it-down.html', 'test.html', 'google9d25000efa91451c.html'}
+           'take-it-down.html', 'test.html', 'parent-yes.html',
+           'google9d25000efa91451c.html'}
 
 # Said nowhere a visitor or a search result can read it.
 GONE = ('beta', 'test build', 'in testing', 'new in october', 'not yet',
