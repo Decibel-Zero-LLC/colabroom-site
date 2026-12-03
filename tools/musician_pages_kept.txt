@@ -17,7 +17,23 @@
 #   name gets no page under the new name, and the old page comes down.
 #
 # What happens to these two pages is a separate decision for the owner.
-# When the app's choice is live, this file and its check are removed and the
-# database decides again.
+#
+# Once the server has migration 0414 (CoLabRoom-Flutter), the app's choice is
+# live and the database decides again: build_public_pages.py sees
+# web_pages_need_their_own_yes and stops picking pages from this list. 0414
+# keeps each page here as a standing yes at the same address, so both stay
+# up for as long as their person stays listed and leaves the page on; a
+# person who turned the page on in the app gets one too. While this file
+# exists, every person's page still asks not to be indexed and none is in
+# sitemap-pages.xml. Taking that away is the owner's decision, made by
+# removing this file and the tests that hold it.
+#
+# Whoever removes this file: in the same change, put the search clause back
+# into the app's page switch. Its line is PublicWords.webPageLine in
+# CoLabRoom-Flutter lib/domain/public_by_default.dart, "Anybody can open
+# it." while pages stay out of search, and "Anybody can open it, and search
+# engines can list it." once they don't. Words on the switch must be true
+# on the day they ship (main session, 30 November 2026). Putting people's
+# pages into search is a launch decision for Taylor and the lawyer pass.
 bam-98ecbf44
 taylor-e01fede7

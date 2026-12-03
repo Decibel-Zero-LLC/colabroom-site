@@ -261,6 +261,8 @@ class NewPeoplePagesArePausedTest(unittest.TestCase):
         self.kept_file.write_text('# a comment line\n\n%s\n' % self.kept_slug,
                                   encoding='utf-8')
         self.people = []
+        # None: a server from before migration 0414 (the function is missing).
+        self.by_yes = None
         patches = [
             mock.patch.object(generator, 'KEPT_MUSICIANS', str(self.kept_file)),
             mock.patch.object(generator, 'rpc', self.fake_rpc),
@@ -273,7 +275,10 @@ class NewPeoplePagesArePausedTest(unittest.TestCase):
             self.addCleanup(patch.stop)
         self.addCleanup(self.folder.cleanup)
 
-    def fake_rpc(self, ref, key, fn, payload):
+    def fake_rpc(self, ref, key, fn, payload, missing_ok=False):
+        if fn == 'web_pages_need_their_own_yes':
+            self.assertTrue(missing_ok, 'an older server must not stop the run')
+            return self.by_yes
         return {'public_songs': [], 'public_musicians': self.people}[fn]
 
     def row(self, unique, name, city='Townsville'):
@@ -353,6 +358,113 @@ class NewPeoplePagesArePausedTest(unittest.TestCase):
             self.run_job()
         self.assertEqual(self.pages(), [self.kept_slug + '.html'])
         self.assertFalse((self.site / 'sitemap-pages.xml').exists())
+
+
+class PagesFollowTheirOwnYesTest(NewPeoplePagesArePausedTest):
+    """On a server with migration 0414 the database decides which pages exist.
+
+    0414 hands back a page that is up today with its account id as the key
+    (a standing yes marked 'kept'), and a page somebody turned on in the app
+    with a new key. So the rows below are what that server returns.
+    """
+
+    def test_every_page_up_today_stays_up_at_the_same_address(self):
+        self.people = [self.row(self.kept_id, self.kept_name)]
+        self.run_job()  # today: an older server and the 10 November list
+        before = {name: (self.site / 'musician' / name).read_bytes()
+                  for name in self.pages()}
+        self.assertEqual(sorted(before), [self.kept_slug + '.html'])
+        self.by_yes = True
+        log = self.run_job()
+        after = {name: (self.site / 'musician' / name).read_bytes()
+                 for name in self.pages()}
+        self.assertEqual(after, before)
+        self.assertIn('removed: 0', log)
+        self.assertIn('written: 0', log)
+
+    def test_the_two_real_pages_stay_up_at_their_addresses(self):
+        # The real list, as 0414 keeps it: each page's person, with the
+        # account id its address already carries. Built from the file, not
+        # from musician/*.html, so it holds even with no pages in the tree.
+        with open(generator.KEPT_MUSICIANS_REAL, encoding='utf-8') as handle:
+            names = [line.strip() for line in handle
+                     if line.strip() and not line.startswith('#')]
+        self.assertTrue(names)
+        self.kept_file.write_text('\n'.join(names) + '\n', encoding='utf-8')
+        self.people = []
+        for name in names:
+            head, tail = name.rsplit('-', 1)
+            self.people.append(self.row(tail + '-0000-4000-8000-000000000000', head))
+        self.run_job()
+        today = self.pages()
+        self.by_yes = True
+        self.run_job()
+        self.assertEqual(self.pages(), today)
+        self.assertEqual(self.pages(), sorted(n + '.html' for n in names))
+
+    def test_somebody_who_said_yes_gets_a_page_kept_out_of_search(self):
+        self.by_yes = True
+        self.people = [self.row(self.kept_id, self.kept_name),
+                       self.row(self.new_id, self.new_name)]
+        log = self.run_job()
+        new_slug = generator.slug(self.new_name, self.new_id)
+        self.assertEqual(self.pages(), sorted([self.kept_slug + '.html', new_slug + '.html']))
+        for name in self.pages():
+            markup = (self.site / 'musician' / name).read_text(encoding='utf-8')
+            self.assertIn(NOINDEX_TAG, markup)
+        self.assertNotIn('musician/', self.sitemap())
+        self.assertIn('people: by their own yes', log)
+        self.assertNotIn('held:', log)
+
+    def test_a_page_turned_off_comes_down(self):
+        self.by_yes = True
+        self.people = [self.row(self.kept_id, self.kept_name)]
+        self.run_job()
+        self.people = []  # turned off in the app, or no longer listed
+        log = self.run_job()
+        self.assertEqual(self.pages(), [])
+        self.assertIn('removed: 1', log)
+
+    def test_an_older_server_keeps_the_10_november_list(self):
+        self.by_yes = None
+        self.people = [self.row(self.kept_id, self.kept_name),
+                       self.row(self.new_id, self.new_name)]
+        log = self.run_job()
+        self.assertEqual(self.pages(), [self.kept_slug + '.html'])
+        self.assertIn('held: 1 (waiting for the web-page choice)', log)
+
+    def test_the_log_never_names_anybody_by_yes(self):
+        self.by_yes = True
+        self.test_the_log_never_names_anybody()
+
+    def test_a_missing_list_still_stops_everything_by_yes(self):
+        self.by_yes = True
+        self.test_a_missing_list_stops_before_anything_is_written_or_removed()
+
+
+class AskingTheServerTest(unittest.TestCase):
+    """Only "no such function" means an older server; anything else stops."""
+
+    def answer(self, code, body):
+        error = generator.urllib.error.HTTPError(
+            'https://test.supabase.co', code, 'x', {}, io.BytesIO(body.encode('utf-8')))
+        return mock.patch.object(generator.urllib.request, 'urlopen', side_effect=error)
+
+    def test_a_missing_function_is_an_older_server(self):
+        body = '{"code":"PGRST202","message":"Could not find the function"}'
+        with self.answer(404, body):
+            self.assertFalse(generator.pages_need_their_own_yes('test', 'key'))
+
+    def test_any_other_failure_stops_the_run(self):
+        with self.answer(500, '{"code":"XX000"}'):
+            with self.assertRaises(SystemExit):
+                generator.pages_need_their_own_yes('test', 'key')
+
+    def test_a_missing_list_function_still_stops_the_run(self):
+        body = '{"code":"PGRST202","message":"Could not find the function"}'
+        with self.answer(404, body):
+            with self.assertRaises(SystemExit):
+                generator.rpc('test', 'key', 'public_musicians', {})
 
 
 class TheRealListTest(unittest.TestCase):
