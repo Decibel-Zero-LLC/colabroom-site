@@ -154,7 +154,7 @@ for (const page of all) {
       if (!paths.includes(expected)) throw new Error(`${page.name} is missing ${expected}`);
     }
     if (page.name.includes('/') || ['privacy.html', 'terms.html', 'copyright.html',
-      'child-safety.html', 'flier.html'].includes(page.name)) {
+      'child-safety.html', 'take-it-down.html', 'flier.html'].includes(page.name)) {
       eq(paths.includes('/count.js'), false, `${page.name} must not gain page counters`);
     }
   });
