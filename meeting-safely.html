@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staying safe when you meet · CoLabRoom</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="How to meet musicians safely through CoLabRoom: what we check and what we don’t, what is not allowed, how to report and block, and where to get help.">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=20261118-look">
+<style>
+  :root {
+    --ink: #050B16;
+    --surface: #0A1728;
+    --line: #16304F;
+    --line-soft: #102743;
+    --text: #F2F7FF;
+    --body: #C6D3E8;
+    --muted: #8A9AB6;
+    --cyan: #3AD3FF;
+    --gold: #E3B34D;
+
+    --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --measure: 38rem;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--body);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  a { color: var(--cyan); overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  .page {
+    overflow-wrap: anywhere;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 5rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+  }
+  .back:hover { color: var(--cyan); }
+
+  h1 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0 0 0.6rem;
+  }
+
+  .updated {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 2.75rem;
+  }
+
+  .notice {
+    font-size: 0.94rem;
+    color: var(--muted);
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+    margin-bottom: 3rem;
+    max-width: var(--measure);
+  }
+
+  h2 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.008em;
+    margin: 3rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+  h3 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 1.6rem 0 0.5rem;
+  }
+
+  p { margin: 0 0 1.05rem; max-width: var(--measure); }
+
+  ul, ol { margin: 0 0 1.05rem; padding-left: 1.25rem; max-width: var(--measure); }
+  li { margin-bottom: 0.5rem; }
+
+  .table {
+    border: 1px solid var(--line-soft);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    margin: 0 0 1.3rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--surface);
+    font-size: 0.94rem;
+  }
+  .row + .row { border-top: 1px solid var(--line-soft); }
+  .row .who {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  @media (max-width: 34rem) {
+    .row { grid-template-columns: 1fr; }
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--cyan); }
+</style>
+  <link rel="canonical" href="https://colabroom.com/meeting-safely.html">
+  <meta property="og:url" content="https://colabroom.com/meeting-safely.html">
+  <meta property="og:site_name" content="CoLabRoom">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Staying safe when you meet · CoLabRoom">
+  <meta property="og:description" content="How to meet musicians safely through CoLabRoom: what we check and what we don’t, what is not allowed, how to report and block, and where to get help.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://colabroom.com/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CoLabRoom">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Staying safe when you meet · CoLabRoom">
+  <meta name="twitter:description" content="How to meet musicians safely through CoLabRoom: what we check and what we don’t, what is not allowed, how to report and block, and where to get help.">
+  <meta name="twitter:image" content="https://colabroom.com/share.png">
+  <meta name="theme-color" content="#06101F">
+<link rel="stylesheet" href="atmosphere.css?v=20261118-look">
+<link rel="stylesheet" href="chrome.css?v=20261118-look">
+<link rel="stylesheet" href="support.css?v=20261118-look">
+</head><body class="site-redesign legal-polish support-site site-fog-page">
+<div class="site-fog" aria-hidden="true"></div>
+<a class="skip-content" href="#main-content">Skip to content</a>
+<div class="wrap">
+<header class="top no-print">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>CoLab<span class="brand-room">Room</span></a>
+<details class="site-menu"><summary>Explore</summary><nav class="pages">
+<div class="nav-group" role="group" aria-labelledby="nav-make"><p class="nav-heading" id="nav-make">Make music</p>
+<a href="analysis.html">What it heard</a>
+<a href="songbook.html">Song sheet</a>
+<a href="takes.html">Takes</a>
+</div>
+<div class="nav-group" role="group" aria-labelledby="nav-play"><p class="nav-heading" id="nav-play">Play & learn</p>
+<a href="practise.html">Practise</a>
+<a href="learn.html">Learn</a>
+<a href="help.html">Chord help</a>
+</div>
+<div class="nav-group" role="group" aria-labelledby="nav-together"><p class="nav-heading" id="nav-together">Together</p>
+<a href="bands.html">Rooms</a>
+<a href="teams.html">Teams</a>
+<a href="openmic.html">Open Mic</a>
+</div>
+<div class="nav-group" role="group" aria-labelledby="nav-tools"><p class="nav-heading" id="nav-tools">Free tools</p>
+<a href="chords.html">Chords</a>
+<a href="what-key.html">What key</a>
+<a href="transpose.html">Transpose</a>
+<a href="capo.html">Capo</a>
+<a href="nashville-numbers.html">Nashville numbers</a>
+</div>
+</nav></details>
+<a class="header-tool" href="chords.html">Try the chord tool ↗</a>
+<div class="header-actions"><a class="cta quiet" href="https://app.colabroom.com/">Sign in</a>
+<a class="cta" href="mailto:beta@colabroom.com?subject=CoLabRoom%20invite">Ask for an invite</a></div>
+</header>
+<main class="page" id="main-content" tabindex="-1">
+
+  <h1>Staying safe when you meet</h1>
+  <p class="updated">Last updated December 3, 2026</p>
+
+  <p class="notice">CoLabRoom helps musicians find each other: on the Open
+    Mic, at a door, at a place on Here tonight, and with We met. Most people
+    are here for the music. This page is for the times you meet somebody you
+    have not played with before.</p>
+
+  <h2>Before you meet</h2>
+  <p>The app shows these words once, before you first reach somebody you
+    have never played with:</p>
+  <ul>
+    <li>CoLabRoom does not check identities or run criminal background
+      checks. People may not be who they say they are.</li>
+    <li>Meeting someone is your choice. Meet somewhere public, tell a friend
+      where you’ll be, and leave if anything feels wrong.</li>
+    <li>Get there and home your own way.</li>
+    <li>Never send money or card details to someone you met here.</li>
+    <li>Report or block anyone from their page. Call 911 in an emergency.</li>
+  </ul>
+
+  <h2>What we check, and what we don’t</h2>
+  <p>We don’t check anybody’s identity, and we don’t run background checks.
+    A person’s age is the month and year they told us. On iPhone and
+    Android, where the phone shares it, the app also reads the age range the
+    App Store or Google Play holds, and the younger of the two counts.
+    People you have not worked with can reach each other only when both
+    have said they are 18 or over. Under 18, at a place or with We met, you
+    see, and are seen by, only people you already play with.</p>
+  <p>No mark or word in CoLabRoom means a person was checked or is safe to
+    meet.</p>
+
+  <h2>What is not allowed</h2>
+  <p>On CoLabRoom and when you meet through it, don’t:</p>
+  <ul>
+    <li>touch anyone sexually, or pressure them into anything sexual,
+      without their consent. It is against our rules, and against the
+      law;</li>
+    <li>contact someone under 18 in a sexual or romantic way, or try to get
+      them to meet you alone;</li>
+    <li>harass, threaten or follow anyone, or keep contacting somebody who
+      has said no or blocked you;</li>
+    <li>ask for money, card details or gifts, or try to sell somebody
+      something they didn’t ask for;</li>
+    <li>pretend to be somebody else, or lie about your age;</li>
+    <li>make a report you know is false.</li>
+  </ul>
+  <p>The full list is in our <a href="/terms.html#rules">Terms</a>.</p>
+
+  <h2>Report and block</h2>
+  <p>In the app, open the person’s page, the message or the room, and
+    choose <strong>Report</strong>. A person reads every report. The person
+    you report is never told who reported them. You can also
+    <strong>Block</strong> anybody from their page: it closes what is open
+    between the two of you, and they can no longer reach you. You can write
+    to <a href="mailto:support@colabroom.com">support@colabroom.com</a> too.</p>
+  <p>If you are in danger, call <strong>911</strong> first. A report to
+    CoLabRoom does not reach the police.</p>
+
+  <h2>When we remove someone</h2>
+  <p>We can close an account, or take somebody off the parts of CoLabRoom
+    where people meet, when they break our rules or the law, or when it is
+    needed to keep somebody safe. That includes anything on the list above,
+    taking money from people they met here, and harming a child. When we
+    remove an account for fraud, everybody over 18 it wrote to is warned not
+    to send it money. When we close an account we tell the person why,
+    unless the law or someone’s safety stops us.</p>
+  <p>If we closed your account, or something of yours, and you think we got
+    it wrong, write to
+    <a href="mailto:support@colabroom.com">support@colabroom.com</a> and ask
+    us to look again. A person reads it.</p>
+
+  <h2>Where to get help</h2>
+  <div class="table">
+    <div class="row"><span class="who">Emergency</span>
+      <span>Call <a href="tel:911">911</a>.</span></div>
+    <div class="row"><span class="who">Sexual assault</span>
+      <span>RAINN’s National Sexual Assault Hotline,
+        <a href="tel:+18006564673">800-656-4673</a>, any time.</span></div>
+    <div class="row"><span class="who">Abuse or stalking</span>
+      <span>The National Domestic Violence Hotline,
+        <a href="tel:+18007997233">800-799-7233</a>, or text START to
+        88788.</span></div>
+    <div class="row"><span class="who">Crisis</span>
+      <span>Call or text <a href="tel:988">988</a>, the Suicide and Crisis
+        Lifeline.</span></div>
+    <div class="row"><span class="who">Money taken</span>
+      <span>Tell your bank, and report it at
+        <a href="https://reportfraud.ftc.gov/">reportfraud.ftc.gov</a>.</span></div>
+    <div class="row"><span class="who">A child at risk</span>
+      <span>See <a href="/child-safety.html">Child safety</a>.</span></div>
+  </div>
+
+</main>
+<footer class="no-print">
+    <span>CoLabRoom · Where music lives. · A songwriting and band app for musicians. · <a href="/child-safety.html">Child safety</a> · <a href="/meeting-safely.html">Meeting safely</a> · <a href="/take-it-down.html">Remove an intimate image</a> · © 2026 <a href="https://decibelzerollc.com">Decibel Zero LLC</a></span>
+    <span class="sp"></span>
+    <a href="/#beta">Account deletion</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="copyright.html">Copyright</a>
+    <div class="atmosphere-controls no-print" hidden><button class="atmosphere-toggle" type="button" aria-pressed="false"><span data-atmosphere-label>Pause motion</span></button></div>
+  </footer>
+</div>
+<script src="atmosphere.js?v=20261118-look" defer></script>
+<script src="site-menu.js?v=20261118-look" defer></script>
+</body>
+</html>

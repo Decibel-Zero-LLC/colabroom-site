@@ -158,8 +158,8 @@ for (const page of all) {
     for (const expected of ['/fonts.css', '/chrome.css', '/atmosphere.css', '/site-menu.js', '/atmosphere.js']) {
       if (!paths.includes(expected)) throw new Error(`${page.name} is missing ${expected}`);
     }
-    if (page.name.includes('/') || ['privacy.html', 'terms.html', 'copyright.html',
-      'child-safety.html', 'take-it-down.html', 'flier.html'].includes(page.name)) {
+    if (page.name.includes('/') || page.name.startsWith('terms-') || ['privacy.html', 'terms.html', 'copyright.html',
+      'child-safety.html', 'meeting-safely.html', 'take-it-down.html', 'flier.html'].includes(page.name)) {
       eq(paths.includes('/count.js'), false, `${page.name} must not gain page counters`);
     }
   });
