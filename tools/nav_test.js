@@ -58,6 +58,10 @@ const OUTSIDE = new Set([
   // footer (nothing leads to it and it leads nowhere), nor the shared
   // atmosphere and counters. tools/test_the_door.py holds it to its own rules.
   'test.html',
+  // colabroom.com/show: the address the app tells people to type on a TV. It
+  // only sends the screen on to app.colabroom.com/show, so it carries no nav,
+  // footer or atmosphere; noindex, in no sitemap.
+  'show.html',
 ]);
 
 async function pages(folder = '') {
