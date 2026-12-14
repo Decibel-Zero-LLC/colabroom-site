@@ -223,7 +223,7 @@
 
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated December 12, 2026</p>
+  <p class="updated">Last updated December 14, 2026</p>
 
   <p class="notice">
     CoLabRoom is published by <strong style="color: var(--text)">Decibel Zero LLC</strong>
@@ -327,7 +327,8 @@
   </p>
   <p>
     We store support messages, AI drafts and replies for our support
-    reviewers, with no automatic expiry. This correspondence is used only
+    reviewers, and delete each conversation 12 months after its last
+    message. This correspondence is used only
     to provide support. If you write to opt out of arbitration, or to turn
     down a change to the Terms' Disputes section, a reviewer records your
     address, your account if it matches one, which edition of the Terms it
@@ -344,18 +345,17 @@
     hear it.
   </p>
   <p>
-    In newer versions of the app, a tab written for a part of a song — the
+    A tab written for a part of a song — the
     notes, their strings, frets and times, the tuning and the capo — is
     kept on the song for everybody on it, with who kept it last and when.
     Somebody who can only look at the song keeps their tab on their own
     phone.
   </p>
   <p>
-    In newer versions of the app on phones, a recording you start keeps
+    On phones, a recording you start keeps
     going when you switch to another app, until you stop it. While it does,
-    Android shows a “Recording · CoLabRoom” notification with Stop on it,
-    and an iPhone shows its own recording mark. On Android, newer versions
-    also keep your sign-in, the app's tokens and the takes still waiting
+    Android shows a “Recording · CoLabRoom” notification with Stop on it, and an iPhone shows its own recording mark.
+    On Android, the app also keeps your sign-in, the app's tokens and the takes still waiting
     on your phone out of Google's cloud backup; a direct move to a new
     phone carries the waiting takes and ideas from phone to phone, and
     never your sign-in.
@@ -454,7 +454,9 @@
   <p>The email address of anyone you invite to a room, anyone you ask
     to play on a song before they have an account, or a venue's sound tech
     a team's leader sends an advance to (kept with the band's set, shown only
-    to its sender and the team's leader, and never sent anything by us).</p>
+    to its sender and the team's leader, and never sent anything by us).
+    An invited address that never becomes an account is deleted 30 days
+    after its link runs out.</p>
   <p>
     If you own a room, we keep its room code, and the codes it had before,
     so an old code never opens somebody else's room. When somebody asks to
@@ -637,10 +639,8 @@
     Versions of the app from before September 24, 2026 said that you were
     here, and which song you had open, on open channels that anybody signed
     in could listen to if they knew your account's identifier or the song's.
-    The Android and web versions testers have today use the closed channels
-    described above. We have not confirmed which the iPhone version
-    available today uses, so until your iPhone has a newer version, assume
-    it may still be the open kind.
+    Today's versions use the closed channels described above, so keep the
+    app up to date.
   </p>
   <p>
     Separately, each time you open the app while signed in, we
@@ -1043,20 +1043,24 @@
     it within the hour after it ends.
   </p>
   <p>
-    If you ask us to take down an intimate picture or video of you, by
-    writing to hotline@colabroom.com, we keep your request: your name, how
-    to reach you, what you asked us to remove, and what we did and when. We
-    keep it so we can show we acted and stop the same file coming back.
-    Like a report, it has no end date today. Only whoever reviews reports
-    reads it, and we don't tell the person who posted it who asked. Like all
-    mail to us, it reaches us through Porkbun and Gmail, as “Account” says.
-    In the app, Report also offers “An intimate picture or video of me,
-    real or faked, shared without my consent”. That makes a numbered
-    request: we keep what it names, where you said it is, your own words
-    if you add any, whether you said the person shown is under 18, your
+    If you ask us to take down an intimate picture or video of you, on the
+    form at colabroom.com/take-it-down, with Report in the app (“An
+    intimate picture or video of me, real or faked, shared without my
+    consent”), or by writing to hotline@colabroom.com, we keep your
+    request: its reference number, when it arrived, what it names and where
+    you said it is, your own words, the name you typed as your signature,
+    whether you are the person shown or acting for them, whether you said
+    the person shown is under 18, the email address you gave us or your
     account, and what we decided and when. What it names is hidden at once
     from everybody, its owner and its room included, until a person
-    decides, and the person who posted it is not told who asked.
+    decides. We keep the request so we can show we acted. It is kept for
+    five years after it is decided; one about somebody under 18 then loses
+    its words and contact details, and the bare record of the decision is
+    kept until ten years. To stop the form being flooded, we keep a salted
+    hash of the network address a request came from for up to two hours,
+    and not the address itself. Only whoever reviews reports reads a
+    request, and we don't tell the person who posted it who asked. Mail to
+    hotline@ reaches us through Porkbun and Gmail, as “Account” says.
   </p>
   <p>
     If somebody sends us a copyright notice, a reviewer writes it down:
@@ -1107,7 +1111,7 @@
     Studio member can let the others in it use the member's credits; the
     member's own record then shows which room and song each credit went to
     and who asked, and the bandmate is told that before they ask. Only you
-    can read your own record. Nothing can be bought yet. Your record is
+    can read your own record. Your record is
     deleted with your account; a credit a member spent on your ask stays in
     their record without your name.
   </p>
@@ -1118,6 +1122,25 @@
     amount, nothing about what the work was; nobody sees it, and it is
     deleted within three days.
     Past a limit, new work waits, and the app says only that it is busy.
+  </p>
+
+  <h3>Paying for Studio</h3>
+  <p>
+    If you subscribe to Studio, the payment is taken by Apple, by Google
+    Play or, on our website, by Stripe. They receive your card and payment
+    details; we never do. A purchase through Apple or Google reaches us
+    through RevenueCat, a service that tells our server whether a
+    subscription is active. RevenueCat and Stripe are given a random
+    customer code we make for this, not your name or your email address;
+    Stripe's own checkout page collects your card and billing address. We
+    keep, against that code: which plan, the price and currency, when you
+    agreed to renewal and the words you agreed to, the store's or Stripe's
+    references for each payment, the dates paid through, and whether it
+    was refunded. For a purchase on our website, a receipt and a reminder
+    before a yearly renewal are emailed to you through Resend, and we keep
+    whether each was delivered. When you delete your account, these
+    records stay, no longer joined to an account, because tax and
+    accounting rules expect records of sales to be kept.
   </p>
 
   <h3>Feedback and diagnostics</h3>
@@ -1150,13 +1173,14 @@
   </p>
   <p>
     Once an hour, a job looks for kinds of error we have not seen before.
-    For each one it sends the error's latest message, with when it was
-    first and last seen, how many times it happened and to how many
-    accounts, but not which, to Anthropic's API, which suggests a likely
-    cause. Personal details are taken out first: names, song titles, words,
-    email addresses, phone numbers, file names and links lose what could
+    For each one it sends the kind of error, the lines of code it happened
+    in, when it was first and last seen, and how many times it happened and
+    to how many accounts, but not which, to Anthropic's API, which suggests
+    a likely cause. The error's own message is not sent. Personal details
+    are taken out of the rest first: names, song titles, words, email
+    addresses, phone numbers, file names and links lose what could
     identify anybody, and an account's identifier becomes a code that
-    cannot be turned back into it. If a message cannot be cleaned, it is
+    cannot be turned back into it. If it cannot be cleaned, it is
     not sent. That suggestion and the cleaned error are
     filed, with the same counts, in our private code repository on GitHub,
     for us to read.
@@ -1173,7 +1197,7 @@
     identifier in it; nothing is sent until you send it.
   </p>
   <p>
-    In newer versions of the app, Clef can answer a “how do I” question in
+    When Clef is on, it can answer a “how do I” question in
     Help. Only with your yes, given the first time and changed under
     Account → Privacy and safety → Outside AI, your question goes to
     Anthropic, with the app's own help answers to work from; never your
@@ -1194,10 +1218,10 @@
     <div class="row"><span class="who">RunPod</span><span>Runs our own instrument-separation code on their GPUs, to split the recording into stems, for a full analysis. A chords sheet does not go to RunPod.</span></div>
     <div class="row"><span class="who">Google Cloud Run</span><span>Runs our own chord-detection code, to work out what's being played. For a chords sheet the recording goes here, and to no GPU.</span></div>
     <div class="row"><span class="who">RunPod</span><span>Also transcribes the words for a full analysis. A chords sheet hears no words. Transcription runs on the same worker as the separation, using our own code. The transcribed words come back to CoLabRoom and, when the song-sheet check is enabled, are sent to Anthropic as described below.</span></div>
-    <div class="row"><span class="who">OpenAI</span><span>Hears the recording when a full analysis comes back with no words — a song where our worker found no vocal, a worker from before it could transcribe, or chords worked out on your phone instead — and every time you ask the sheet to listen for the words again. A chords sheet is not sent here unless you ask. The recording goes to OpenAI's transcription API: the isolated vocal when separation made one, and otherwise the whole recording. With it go the start of the words already on the sheet, as a hint, and the language the room said the song is sung in. A recording goes to OpenAI only with the yes of whoever put it up, given in the app and changed under Account → Privacy and safety → Outside AI, and only while everybody in the song's room, and everybody who recorded or uploaded on the song, is known to be 18 or over; otherwise our own worker's words stand, or there are none. A recording it has already heard with the same hint is not sent again. Governed by <a href="https://openai.com/policies/api-data-usage-policies" target="_blank" rel="noopener">OpenAI's own API data terms</a>.</span></div>
+    <div class="row"><span class="who">OpenAI</span><span>Hears the recording when a full analysis comes back with no words — a song where our worker found no vocal, a worker from before it could transcribe, or chords worked out on your phone instead — and every time you ask the sheet to listen for the words again. A chords sheet is not sent here unless you ask. The recording goes to OpenAI's transcription API: the isolated vocal when separation made one, and otherwise the whole recording. With it go the start of the words already on the sheet, as a hint, and the language the room said the song is sung in. A recording goes to OpenAI only with the yes of whoever put it up, given in the app and changed under Account → Privacy and safety → Outside AI, and only while everybody in the song's room, and everybody who recorded or uploaded on the song, is known to be 18 or over; otherwise our own worker's words stand, or there are none. The one other way a recording can reach OpenAI is one of our own tests, described below this list, which has its own yes. A recording it has already heard with the same hint is not sent again. Governed by <a href="https://openai.com/policies/api-data-usage-policies" target="_blank" rel="noopener">OpenAI's own API data terms</a>.</span></div>
     <div class="row"><span class="who">RunPod</span><span>Also works out the tune of the isolated vocal. That is where the sung range shown on a song sheet — and on your profile page, if you play a singing part — comes from. Same worker, our own code.</span></div>
     <div class="row"><span class="who">Anthropic, for a song-sheet check</span><span>When enabled, and only with the yes of whoever asked for the sheet, Anthropic checks the detected chords, timing, song sections and transcribed words before the song sheet is shown. Without that yes the sheet is made unchecked. The app does not ask for this yes yet, so today no sheet is sent for this check. The recording is not sent for this check. It can choose among chords already detected and adjust labels or timing; it cannot add lyrics or music. We record which provider and model answered and token counts to measure usage. Those usage records do not include the words or other song content.</span></div>
-    <div class="row"><span class="who">Anthropic or OpenAI</span><span>For questions about a song: Clef, the guide in the app, is an AI, and its answers are written this way. Your question and what the app has already worked out — the title, key, tempo, length, chords, sections, up to sixty lines of the words, which parts have been shared on it and the display names of the people who recorded them, which parts it is still asking for, how many beats the band counts in a cycle, and the way you name notes — go to a language model that writes the answer. The recording never does. Which model depends on how we have configured it: Anthropic's API when a key for it is set, otherwise OpenAI's. Nothing goes to either without your yes: the first time Clef needs a model, the app names the company and asks, and you can change your answer under Account → Privacy and safety → Outside AI. Without it, Clef answers only what the app can work out itself. Both publish API terms under which what is sent is not used to train their models. We also record which provider and model answered and token counts, including counts of tokens reused from a cache, to measure usage; those usage records do not include your question or song content. We keep your question and the answer too, readable from our service by you alone (unless you report the answer, as “Reports and blocks” says), until you delete the question or the song or your account is deleted; if the model does not answer, the question is kept with no answer. A question turned away because you have asked too many this hour is not kept. Some questions the app answers by itself: those go to no model, and are not kept. Every answer says Clef is an AI. From 13, Clef answers only about your own songs, refuses relationship, sexual and self-harm topics, and says where to get help; on OpenAI it stays for people 18 and over. It is not on in rooms made by a lesson link. A question Clef turns down about relationships or sex is kept with its refusal, like any other question, and readable only by you; a question about hurting yourself is answered with where to get help and is not kept.</span></div>
+    <div class="row"><span class="who">Anthropic or OpenAI</span><span>Clef is switched off for now, and while it is off nothing in this row is sent to either company. When it is on, for questions about a song: Clef, the guide in the app, is an AI, and its answers are written this way. Your question and what the app has already worked out — the title, key, tempo, length, chords, sections, up to sixty lines of the words, which parts have been shared on it and who played each one, said as a role such as “the drummer” or “a bandmate” and never as a name, which parts it is still asking for, how many beats the band counts in a cycle, and the way you name notes — go to a language model that writes the answer. The recording never does. Which model depends on how we have configured it: Anthropic's API when a key for it is set, otherwise OpenAI's. Nothing goes to either without your yes: the first time Clef needs a model, the app names the company and asks, and you can change your answer under Account → Privacy and safety → Outside AI. Without it, Clef answers only what the app can work out itself. Both publish API terms under which what is sent is not used to train their models. We also record which provider and model answered and token counts, including counts of tokens reused from a cache, to measure usage; those usage records do not include your question or song content. We keep your question and the answer too, readable from our service by you alone (unless you report the answer, as “Reports and blocks” says), until you delete the question or the song or your account is deleted; if the model does not answer, the question is kept with no answer. A question turned away because you have asked too many this hour is not kept. Some questions the app answers by itself: those go to no model, and are not kept. Every answer says Clef is an AI. From 13, Clef answers only about your own songs, refuses relationship, sexual and self-harm topics, and says where to get help; on OpenAI it stays for people 18 and over. It is not on in rooms made by a lesson link. A question Clef turns down about relationships or sex is kept with its refusal, like any other question, and readable only by you; a question about hurting yourself is answered with where to get help and is not kept.</span></div>
     <div class="row"><span class="who">Anthropic, for support</span><span>Mail sent for support can go to Anthropic to draft an answer from public help information. Resend receives the message and address to handle receiving and sending. An eligible answer can be sent automatically and identifies itself as AI-assisted; otherwise a person reviews the private thread. You can ask for a human. The helper does not look up your account data. Support correspondence is retained privately, as the Account section explains.</span></div>
     <div class="row"><span class="who">Anthropic, for a record draft</span><span>When you choose a plain-words draft from an existing call or kept lesson record, the written notes and take descriptions you can read go to Anthropic. The result is editable and stays only on the open screen; it is not saved or sent to other people. A summary kept only on your phone is not uploaded through this option.</span></div>
     <div class="row"><span class="who">Anthropic, for About you</span><span>When you request a description of your sound, your own public instruments, genres and the titles of songs you chose to show go to Anthropic. The two-sentence draft is editable. It is saved to your profile only when you choose to save it, under your ordinary profile visibility settings. No audio or private song goes through this option.</span></div>
@@ -1218,11 +1242,28 @@
     to the same services in the table: OpenAI, RunPod and our chord
     detector. Nobody was asked first. The last ones ran in August 2026.
     Those tests now use a recording only when every person on the song has
-    said yes, and a person says it inside the app, under Account, “Our own
-    tests”. The switch is off until you turn it on, only an account the app
+    said yes, and a person says it inside the app, with Take part in our tests, under
+    Account → Privacy and safety. The switch is off until you turn it on, only an account the app
     already knows is 18 or over can turn it on, and you can turn it off
     whenever you like; work already sent to a test cannot be taken back.
     Every recording a test reads is written down with that run.
+  </p>
+  <p>
+    Help CoLabRoom learn is a separate switch, under Account → Privacy and
+    safety. It is off until you turn it on, and only an account known to be
+    18 or over can turn it on. With it on, the recordings on your own songs
+    can be used to teach our own software to hear chords and to separate
+    instruments. A song counts only while everybody who put sound on it has
+    the switch on, the room has said the song is its own and not a cover,
+    and nothing on it is held for a report. We keep each yes with its date,
+    when it was turned off, and any ask to Remove what was already used;
+    nobody else can see them. Turning the switch off stops anything new
+    being used, and Remove what was already used, or deleting your account,
+    asks us to take out what had been used. The recordings are never played
+    to anybody, and never given to another company to use for itself. As of
+    the date at the top of this page, no recording has been used this way.
+    Apart from this switch, we do not use your songs, recordings or words
+    to train any AI model.
   </p>
   <p>
     One thing that is not a recording also goes to OpenAI: every profile
@@ -1277,8 +1318,7 @@
     them, are visible to the room's members and nobody else. The team's own
     stage key, a random number only the leader can make and only a member who
     turned on Follow the stage can read, is kept on that member's phone so
-    the stage works with no signal. Nothing can be bought yet; while nothing
-    is on sale, teams cost nothing. In a team, the leader can write beside
+    the stage works with no signal. In a team, the leader can write beside
     each date's set which chair each member sits in, and every member of the
     team can read it; a member can seat themselves. From any song in the set
     a member can ask for bars to be rehearsed; the leader sees the bars asked
@@ -1647,7 +1687,7 @@
 
   <h2>Backups, and the jobs that look after the app</h2>
   <div class="table">
-    <div class="row"><span class="who">Backblaze B2</span><span>Every night we copy our database's tables, and the recordings, takes, separated parts, voice notes, room pictures and song covers in our file storage, to Backblaze B2, a storage service, where the copies are kept encrypted. Each copy is locked against being changed or deleted for at least thirty days. Copies more than sixty days old can then be removed, and we remove them by hand. So something you delete can stay in a backup copy for at least sixty days, and longer until we clear old copies. The copies are there to put things back if they are lost; nothing in the app reads them.</span></div>
+    <div class="row"><span class="who">Backblaze B2</span><span>Every night we copy our database's tables, and the recordings, takes, separated parts, voice notes, room pictures and song covers in our file storage, to Backblaze B2, a storage service, where the copies are kept encrypted. Each copy is locked against being changed or deleted for at least thirty days. Old copies are not yet removed on a schedule, so something you delete can stay in a backup copy after it is gone from the app, with no fixed end date today; when automatic removal is running, this page will give the period. The copies are there to put things back if they are lost; nothing in the app reads them.</span></div>
     <div class="row"><span class="who">GitHub</span><span>Our scheduled jobs run on GitHub Actions, GitHub's computers. They read our database to tidy and to count, among them: taking each new take's fingerprint, which reads its file on GitHub's computers and keeps nothing there, deleting the old records of each run of the app, the weekly totals, whether a Help question or a report is waiting, the error check described under “Feedback and diagnostics”, removing files a deleted song, room or account left behind, putting away separated parts nobody plays, building the pages of this website, and the nightly backup, which passes everything it copies through GitHub's computers on its way to Backblaze. The backup writes only counts to GitHub's logs and keeps no copy there.</span></div>
   </div>
 
@@ -1663,11 +1703,9 @@
   <p>
     Most of it, until you delete it or delete your account. Some things go
     sooner, on a clock, and a few stay after an account is deleted; both are
-    listed below. Apart from the 90 days on the record of each run of the
-    app, there's currently no
-    automatic expiry on feedback or error records — we're telling you
-    that plainly rather than implying a cleanup schedule that doesn't exist
-    yet.
+    listed below. Error records and the record of each run of the app are deleted after
+    90 days. Feedback you send has no automatic expiry yet: it stays until
+    you delete your account.
   </p>
   <p>
     A take is never deleted because nobody has played it for a while. It
@@ -1717,7 +1755,7 @@
     Here tonight is deleted, with who checked in and any meets, seven days
     after its night; a kept call note, thirty days after its room went (or
     after the block that kept it); an Open Mic Night list, eight weeks after
-    its night; the record that you opened the app, after 90 days, or later
+    its night; the record that you played a song on a given day, after twelve months, when it becomes part of a count that names nobody; the record that you opened the app, after 90 days, or later
     after a quiet spell, as “Feedback and diagnostics” says. A reminder for Open
     Mic Night stays until you turn it off; under 18, it also stops after
     four weeks with no Night opened, after a reminder that says so, and for
@@ -1763,7 +1801,7 @@
   <h2>Your controls</h2>
   <ul>
     <li>Delete a voice note, a recording, or a song at any time from inside the app.</li>
-    <li>Export a song or setlist as text or a printable PDF, or print an advance's tape strip. If the PDF needs letters beyond the Latin alphabet, the app downloads a font for them from Google Fonts the first time, so Google sees your network address.</li>
+    <li>Export a song or setlist as text or a printable PDF, or print an advance's tape strip. If the PDF needs letters beyond the Latin alphabet, the app downloads a font for them from colabroom.com the first time.</li>
     <li>Take back any message, reply or note you wrote, from the line itself. A notification that already reached somebody keeps its start until they clear it. The words you wrote with an ask to play are the exception: they cannot be taken back. A question you asked the app about a song can be deleted, with its answer, from under the answer, in newer versions of the app. A note looking for somebody can be removed while it is working; after its month it no longer shows in the app. A line in a call note that was kept after its room went is taken back under <strong style="color: var(--text)">Your music → After the call</strong>, until the note's last day, and that is for good.</li>
     <li>Choose the notifications you get under <strong style="color: var(--text)">Account → Notifications</strong>. Each of these has a switch: invites, asks to add you and asks to play together; the answers to them; messages; calls; an ask to meet and its yes; somebody asking you to invite a person to your room; being asked to play on a song; new takes and notes on a recording; a bandmate asking to use your credits; a knock on your door; being let in; a room made at a door being kept; somebody offering to hand you a room; a question about whether your take may go on the Open Mic; and somebody who plays a part you left a note looking for turning up on the Open Mic. One more switch pauses all of those at once. The Open Mic Night reminder comes only if you ask for it. These have no switch inside the app, and still arrive while the others are paused, because each one answers something you did or tells you about a change to something of yours: a song you sent to be listened to being ready; the answer to a question you sent through Help; the answer to a report you made; something of yours being looked at after a report; a hand-over of a room finishing; your role in a room changing; the yes to your ask to use credits; and a room you were in being closed. Your phone's settings can turn off every notification from the app. Email me, on the same page, turns off the emails about invitations and requests to add you.</li>
     <li>Under <strong style="color: var(--text)">Account → Privacy and safety</strong>: turn on Private account, so nobody new can find you; turn off Show my town; turn the page about you on this website on or off; and, under Outside AI, change your yes to sending your questions to Clef's model, your Help questions to Anthropic, a recording's words to OpenAI, or your pictures to OpenAI's check.</li>
@@ -1851,16 +1889,111 @@
     removed.
   </p>
   <p>
-    On iPhone and Android, newer versions of the app read the age range the
-    App Store or Google Play gives, where the store shares it, and send us
+    On iPhone and Android, the app reads the age range the
+    App Store or Google Play gives, where the store shares it, and sends us
     only one word for it, with the day: 18 or over, 13 to 17, under 13, or
     a parent's approval missing. The store's own answer never leaves your
     phone. The younger of that and the month you told us decides what is
     open to you: under 13 is treated as an under-13 answer, and a missing
-    parent's approval closes the app until the store says it is there. The
-    versions of the app people have today do not read it. Until a store
+    parent's approval closes the app until the store says it is there. Until a store
     has said you are 18 or over, the Open Mic shows you its cards newest
     first, not ordered by anything we know about you.
+  </p>
+
+  <h2 id="use">What we use it for, and what we never do</h2>
+  <p>
+    We use what this page lists to run CoLabRoom: to keep your account, to
+    store and play your music for the people you choose, to work out
+    chords, words and parts when you ask, to carry calls and messages, to
+    send the notifications and emails described above, to keep people
+    safe, to answer reports and support questions, to find and fix faults,
+    to keep costs within limits, and to meet our legal duties.
+  </p>
+  <ul>
+    <li>We do not sell your personal information, and we never have.</li>
+    <li>We do not share it with anybody for advertising, and we do not track you across other companies' apps or websites.</li>
+    <li>There are no adverts in CoLabRoom, and no advertising or analytics company's code in the app or on this website.</li>
+    <li>We do not use your face or your voice to identify you, and we make no faceprints or voiceprints.</li>
+    <li>We do not use your songs, recordings or words to train any AI model, unless you turn on Help CoLabRoom learn, as “Analysis” says.</li>
+    <li>We make no decision about you by computer alone that has a legal effect on you.</li>
+  </ul>
+  <p>
+    The companies named on this page work for us, under their own terms,
+    to do the jobs this page describes: Supabase, RunPod, Google (Cloud
+    Run, Firebase Cloud Messaging and Gmail), OpenAI, Anthropic, LiveKit,
+    Resend, Apple, Backblaze, GitHub, Porkbun and, for Studio, RevenueCat
+    and Stripe. We give them only what each job needs. Because we do not
+    sell or share personal information for advertising, there is nothing
+    for a browser's Global Privacy Control signal to switch off; we treat
+    everybody as if they had sent it.
+  </p>
+
+  <h2 id="rights">Your privacy rights</h2>
+  <p>
+    Wherever you live in the United States, you can ask us:
+  </p>
+  <ul>
+    <li>what personal information we hold about you, and for a copy of it;</li>
+    <li>to correct something that is wrong;</li>
+    <li>to delete your account and what goes with it;</li>
+    <li>to stop using something you earlier said yes to.</li>
+  </ul>
+  <p>
+    Much of this you can do yourself in the app, as “Your controls” says.
+    For anything else, write to
+    <a href="mailto:support@colabroom.com">support@colabroom.com</a> from
+    the email address on your account, so we know it is you; somebody you
+    have authorised in writing can ask for you. We answer within 45 days.
+    If we cannot do what you ask, we tell you why, and you can reply to ask
+    us to look again; a different look is taken, and we answer that within
+    60 days. If you are still unhappy, you can complain to your state's
+    attorney general. We never treat you worse for asking.
+  </p>
+  <p>
+    Several states, among them California, Colorado, Connecticut, Florida,
+    Oregon, Texas and Virginia, have privacy laws that give their residents
+    rights like these. Most of those laws apply only to companies above a
+    certain size, and we are a small company, so some of them may not
+    apply to us yet. We answer these requests the same way for everybody
+    anyway. For those laws: the kinds of information we collect, why, and
+    who receives each are what this page lists; we do not sell personal
+    information or share it for cross-context behavioural advertising; we
+    do not knowingly sell or share the information of anybody under 16;
+    and the only sensitive information we hold is your sign-in details,
+    the month and year you were born, and what you choose to record or
+    write.
+  </p>
+
+  <h2 id="safe">Keeping it safe, and where it is kept</h2>
+  <p>
+    Everything the app sends travels over an encrypted connection. Your
+    recordings and pictures are kept in private storage, opened only with
+    short-lived links given to people who are allowed to hear or see them.
+    Our database refuses any read or change the rules on this page do not
+    allow, whoever asks. Only people who review reports and look after the
+    service for Decibel Zero LLC can read stored information directly, and
+    only to do that work. Messages are not end-to-end encrypted: they are
+    stored so the people they are for can read them on any phone. No
+    service can promise perfect security. If something goes wrong that the
+    law says we must tell you about, we will.
+  </p>
+  <p>
+    CoLabRoom is offered in the United States, and we run it from the
+    United States. The companies named on this page may keep or handle
+    information in the United States and in other countries where they
+    work.
+  </p>
+
+  <h2 id="law">When the law is involved</h2>
+  <p>
+    We give information to the police, a court or another authority when
+    the law requires it, such as a valid court order, and we report child
+    sexual abuse material to the National Center for Missing &amp; Exploited
+    Children, as the law requires. If we are told to preserve something, or
+    a report or a dispute needs it, we keep it past the time this page
+    gives, out of everybody else's reach, until that need ends. If Decibel
+    Zero LLC is ever sold or merged, what we hold would pass to the new
+    owner under the promises on this page, and we would tell you first.
   </p>
 
   <h2>Changes</h2>
@@ -1874,6 +2007,22 @@
     correction of 6 October. The app's own short privacy note is being
     brought in line with this page; until a build with that change reaches
     you, this page and the date above are the ones to trust.
+  </p>
+  <p>
+    14 December 2026: corrections to match the app, and four new parts.
+    This page now says what we use information for and what we never do,
+    what your privacy rights are and how to ask, how information is kept
+    safe, and what happens when the law is involved. It describes Help
+    CoLabRoom learn, the one switch that lets recordings teach our own
+    software, and what paying for Studio involves. Corrected: support mail
+    is deleted 12 months after its last message, and error records after 90
+    days; an invited address that never becomes an account is deleted
+    after 30 days; a request to take down an intimate image has a form and
+    is kept five years; old backup copies are not yet removed on a
+    schedule; PDF fonts come from colabroom.com, not Google; the hourly
+    error check does not send an error's message; Clef is switched off for
+    now, and is told roles, not names; and the app does read the age range
+    a phone's app store gives.
   </p>
   <p>
     12 December 2026: a room's owner can share a short room code, and
