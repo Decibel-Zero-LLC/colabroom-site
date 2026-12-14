@@ -16,7 +16,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://colabroom.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://colabroom.com/chords.html</loc>
@@ -40,7 +40,7 @@
   </url>
   <url>
     <loc>https://colabroom.com/openmic.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://colabroom.com/help.html</loc>
@@ -72,22 +72,30 @@
   </url>
   <url>
     <loc>https://colabroom.com/learn.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://colabroom.com/privacy.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://colabroom.com/terms.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://colabroom.com/copyright.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://colabroom.com/child-safety.html</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://colabroom.com/meeting-safely.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://colabroom.com/take-it-down.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

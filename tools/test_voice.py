@@ -15,9 +15,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 OUTSIDE = {'terms.html', 'privacy.html', 'child-safety.html', 'copyright.html',
-           'test.html', 'google9d25000efa91451c.html',
+           'take-it-down.html', 'meeting-safely.html', 'test.html', 'parent-yes.html',
+           'google9d25000efa91451c.html',
            # colabroom.com/show: only sends a screen on to the app's page.
            'show.html'}
+
+
+def outside(name):
+    # Every earlier edition of the Terms is kept at terms-<date>.html (legal
+    # decisions A13, L1005), word for word, so it has the Terms' own rules.
+    return name in OUTSIDE or (name.startswith('terms-') and name.endswith('.html'))
 
 # Said nowhere a visitor or a search result can read it.
 GONE = ('beta', 'test build', 'in testing', 'new in october', 'not yet',
@@ -81,7 +88,7 @@ class Seen(HTMLParser):
 
 def pages():
     found = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'musician').glob('*.html'))
-    return [p for p in found if p.name not in OUTSIDE]
+    return [p for p in found if not outside(p.name)]
 
 
 def flat(parts):
@@ -151,7 +158,7 @@ class Voice(unittest.TestCase):
 
     def test_one_ask_in_every_header(self):
         for page in sorted(ROOT.glob('*.html')):
-            if page.name in OUTSIDE or page.name in ('404.html', 'flier.html'):
+            if outside(page.name) or page.name in ('404.html', 'flier.html'):
                 continue
             markup = page.read_text(encoding='utf-8')
             head = re.search(r'<div class="header-actions">(.*?)</div>', markup, re.S)

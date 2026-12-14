@@ -58,6 +58,11 @@ const OUTSIDE = new Set([
   // footer (nothing leads to it and it leads nowhere), nor the shared
   // atmosphere and counters. tools/test_the_door.py holds it to its own rules.
   'test.html',
+  // The parent's page for teen lessons (colabroom.com/parent-yes): noindex,
+  // reached only from the one email a parent is sent, with its key after the
+  // '#'. Like the door it carries no nav, footer, atmosphere or counter, so
+  // nothing on it can carry the key anywhere else.
+  'parent-yes.html',
   // colabroom.com/show: the address the app tells people to type on a TV. It
   // only sends the screen on to app.colabroom.com/show, so it carries no nav,
   // footer or atmosphere; noindex, in no sitemap.
@@ -157,8 +162,8 @@ for (const page of all) {
     for (const expected of ['/fonts.css', '/chrome.css', '/atmosphere.css', '/site-menu.js', '/atmosphere.js']) {
       if (!paths.includes(expected)) throw new Error(`${page.name} is missing ${expected}`);
     }
-    if (page.name.includes('/') || ['privacy.html', 'terms.html', 'copyright.html',
-      'child-safety.html', 'flier.html'].includes(page.name)) {
+    if (page.name.includes('/') || page.name.startsWith('terms-') || ['privacy.html', 'terms.html', 'copyright.html',
+      'child-safety.html', 'meeting-safely.html', 'take-it-down.html', 'flier.html'].includes(page.name)) {
       eq(paths.includes('/count.js'), false, `${page.name} must not gain page counters`);
     }
   });

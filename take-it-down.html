@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove an intimate image · CoLabRoom</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="How to ask CoLabRoom to remove an intimate picture or video of you shared without your consent.">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=20261118-look">
+<style>
+  :root {
+    --ink: #050B16;
+    --surface: #0A1728;
+    --line: #16304F;
+    --line-soft: #102743;
+    --text: #F2F7FF;
+    --body: #C6D3E8;
+    --muted: #8A9AB6;
+    --cyan: #3AD3FF;
+    --gold: #E3B34D;
+
+    --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --measure: 38rem;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--body);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  a { color: var(--cyan); overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  .page {
+    overflow-wrap: anywhere;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 5rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+  }
+  .back:hover { color: var(--cyan); }
+
+  h1 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0 0 0.6rem;
+  }
+
+  .updated {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 2.75rem;
+  }
+
+  .notice {
+    font-size: 0.94rem;
+    color: var(--muted);
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+    margin-bottom: 3rem;
+    max-width: var(--measure);
+  }
+
+  h2 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.008em;
+    margin: 3rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+  h3 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 1.6rem 0 0.5rem;
+  }
+
+  p { margin: 0 0 1.05rem; max-width: var(--measure); }
+
+  ul, ol { margin: 0 0 1.05rem; padding-left: 1.25rem; max-width: var(--measure); }
+  li { margin-bottom: 0.5rem; }
+
+  .table {
+    border: 1px solid var(--line-soft);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    margin: 0 0 1.3rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--surface);
+    font-size: 0.94rem;
+  }
+  .row + .row { border-top: 1px solid var(--line-soft); }
+  .row .who {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  @media (max-width: 34rem) {
+    .row { grid-template-columns: 1fr; }
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--cyan); }
+
+  form { max-width: var(--measure); }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.6rem; }
+  legend, .field > label, .label {
+    display: block;
+    font-family: var(--display);
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+  .field { margin: 0 0 1.3rem; }
+  .hint { font-size: 0.9rem; color: var(--muted); margin: 0.35rem 0 0; }
+  input[type=text], input[type=url], input[type=email], textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.8rem;
+    min-height: 48px;
+  }
+  textarea { min-height: 6rem; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-height: 48px;
+    padding: 0.55rem 0;
+    cursor: pointer;
+  }
+  .choice input { width: 1.2rem; height: 1.2rem; margin: 0.25rem 0 0; flex: none; accent-color: var(--gold); }
+  button.send {
+    font: 600 1rem var(--display);
+    color: var(--ink);
+    background: var(--gold);
+    border: 0;
+    border-radius: 999px;
+    min-height: 48px;
+    padding: 12px 28px;
+    cursor: pointer;
+  }
+  button.send[disabled] { opacity: .6; cursor: default; }
+  .problem { color: var(--gold); font-weight: 600; }
+  .received { border-left: 2px solid var(--gold); padding-left: 1rem; }
+  .reference { font-family: var(--mono); color: var(--text); font-size: 1.15rem; }
+  [hidden] { display: none !important; }
+</style>
+  <link rel="canonical" href="https://colabroom.com/take-it-down.html">
+  <meta property="og:url" content="https://colabroom.com/take-it-down.html">
+  <meta property="og:site_name" content="CoLabRoom">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Remove an intimate image · CoLabRoom">
+  <meta property="og:description" content="How to ask CoLabRoom to remove an intimate picture or video of you shared without your consent.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://colabroom.com/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CoLabRoom">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remove an intimate image · CoLabRoom">
+  <meta name="twitter:description" content="How to ask CoLabRoom to remove an intimate picture or video of you shared without your consent.">
+  <meta name="twitter:image" content="https://colabroom.com/share.png">
+  <meta name="theme-color" content="#06101F">
+<link rel="stylesheet" href="atmosphere.css?v=20261118-look">
+<link rel="stylesheet" href="chrome.css?v=20261118-look">
+<link rel="stylesheet" href="support.css?v=20261118-look">
+</head><body class="site-redesign legal-polish support-site site-fog-page">
+<div class="site-fog" aria-hidden="true"></div>
+<a class="skip-content" href="#main-content">Skip to content</a>
+<div class="wrap">
+<header class="top no-print">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>CoLab<span class="brand-room">Room</span></a>
+<details class="site-menu"><summary>Explore</summary><nav class="pages">
+<div class="nav-group" role="group" aria-labelledby="nav-make"><p class="nav-heading" id="nav-make">Make music</p>
+<a href="analysis.html">What it heard</a>
+<a href="songbook.html">Song sheet</a>
+<a href="takes.html">Takes</a>
+</div>
+<div class="nav-group" role="group" aria-labelledby="nav-play"><p class="nav-heading" id="nav-play">Play & learn</p>
+<a href="practise.html">Practise</a>
+<a href="learn.html">Learn</a>
+<a href="help.html">Chord help</a>
+</div>
+<div class="nav-group" role="group" aria-labelledby="nav-together"><p class="nav-heading" id="nav-together">Together</p>
+<a href="bands.html">Rooms</a>
+<a href="teams.html">Teams</a>
+<a href="openmic.html">Open Mic</a>
+</div>
+<div class="nav-group" role="group" aria-labelledby="nav-tools"><p class="nav-heading" id="nav-tools">Free tools</p>
+<a href="chords.html">Chords</a>
+<a href="what-key.html">What key</a>
+<a href="transpose.html">Transpose</a>
+<a href="capo.html">Capo</a>
+<a href="nashville-numbers.html">Nashville numbers</a>
+</div>
+</nav></details>
+<a class="header-tool" href="chords.html">Try the chord tool ↗</a>
+<div class="header-actions"><a class="cta quiet" href="https://app.colabroom.com/">Sign in</a>
+<a class="cta" href="mailto:beta@colabroom.com?subject=CoLabRoom%20invite">Ask for an invite</a></div>
+</header>
+<main class="page" id="main-content" tabindex="-1">
+
+  <h1>Remove an intimate image</h1>
+
+  <p class="notice">Use this page to ask us to remove an intimate picture or
+    video of you, real or faked, shared on CoLabRoom without your consent.
+    You don't need an account, and someone acting for you can ask. When a
+    complete request arrives, what it names is hidden from everybody, its
+    owner included. A person reviews every request and removes what it
+    names within 48 hours.</p>
+
+  <form id="ask" novalidate>
+    <h2>What should come down</h2>
+    <div class="field">
+      <label for="address">Link to it</label>
+      <input type="url" id="address" name="address" maxlength="2000" autocomplete="off" inputmode="url">
+      <p class="hint">Paste the address from your browser, or a link copied
+        from the app. If you have no link, say where it is below.</p>
+    </div>
+    <div class="field">
+      <label for="where">Or where it is in the app</label>
+      <textarea id="where" name="where" maxlength="1000"></textarea>
+    </div>
+    <div class="field">
+      <label for="statement">Anything else we should know (optional)</label>
+      <textarea id="statement" name="statement" maxlength="2000"></textarea>
+    </div>
+
+    <h2>About you</h2>
+    <fieldset>
+      <legend>Who is asking</legend>
+      <label class="choice"><input type="radio" name="acting_for" value="self" checked>
+        <span>I am the person shown</span></label>
+      <label class="choice"><input type="radio" name="acting_for" value="for_them">
+        <span>I am acting for the person shown</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Was the person shown under 18?</legend>
+      <label class="choice"><input type="radio" name="about_a_minor" value="no">
+        <span>No</span></label>
+      <label class="choice"><input type="radio" name="about_a_minor" value="yes">
+        <span>Yes</span></label>
+      <label class="choice"><input type="radio" name="about_a_minor" value="unsure" checked>
+        <span>Not sure</span></label>
+    </fieldset>
+    <div class="field">
+      <label for="contact">Your email, so we can answer you</label>
+      <input type="email" id="contact" name="contact" maxlength="254" autocomplete="email" required>
+    </div>
+
+    <h2>Your signature</h2>
+    <label class="choice"><input type="checkbox" id="attests" name="attests">
+      <span>I believe in good faith that this picture or video was shared
+        without the consent of the person shown, and what I have written
+        here is true.</span></label>
+    <div class="field">
+      <label for="signature">Your full name</label>
+      <input type="text" id="signature" name="signature" maxlength="200" autocomplete="name" required>
+      <p class="hint">Typing your name signs this request. We don't ask for
+        ID.</p>
+    </div>
+
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <button type="submit" class="send" id="send">Send the request</button>
+  </form>
+
+  <section class="received" id="received" hidden tabindex="-1">
+    <h2>Received</h2>
+    <p>Your reference: <span class="reference" id="reference"></span></p>
+    <p>Keep this number. We don't send a receipt by email.</p>
+    <p>If we could find what you named, it is already hidden from everybody.
+      If not, a person looks for it. A person reviews your request, removes
+      what it names within 48 hours, and writes to you at the email you
+      gave. Quote your reference number if you write to us.</p>
+  </section>
+
+  <h2>Other ways to ask</h2>
+  <p>In the app, choose Report on the picture, song or cover, then
+    “An intimate picture or video of me, real or faked, shared without my
+    consent”. Or write to
+    <a href="mailto:hotline@colabroom.com">hotline@colabroom.com</a> with
+    where it is, who you are to the person shown, and your name as your
+    signature. Please don't attach the image.</p>
+  <p>If a child is in danger, see <a href="/child-safety.html">Child safety</a>.</p>
+
+</main>
+<footer class="no-print">
+    <span>CoLabRoom · Where music lives. · A songwriting and band app for musicians. · <a href="/child-safety.html">Child safety</a> · <a href="/meeting-safely.html">Meeting safely</a> · <a href="/take-it-down.html">Remove an intimate image</a> · © 2026 <a href="https://decibelzerollc.com">Decibel Zero LLC</a></span>
+    <span class="sp"></span>
+    <a href="/#beta">Account deletion</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="copyright.html">Copyright</a>
+    <div class="atmosphere-controls no-print" hidden><button class="atmosphere-toggle" type="button" aria-pressed="false"><span data-atmosphere-label>Pause motion</span></button></div>
+  </footer>
+</div>
+<script src="take-it-down.js?v=20261118-look" defer></script>
+<script src="atmosphere.js?v=20261118-look" defer></script>
+<script src="site-menu.js?v=20261118-look" defer></script>
+</body>
+</html>

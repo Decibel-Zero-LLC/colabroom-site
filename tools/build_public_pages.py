@@ -44,7 +44,7 @@ def env(name):
     return value
 
 
-def rpc(ref, key, fn, payload):
+def rpc(ref, key, fn, payload, missing_ok=False):
     url = 'https://%s.supabase.co/rest/v1/rpc/%s' % (ref, fn)
     request = urllib.request.Request(
         url,
@@ -61,7 +61,26 @@ def rpc(ref, key, fn, payload):
             return json.loads(response.read().decode('utf-8'))
     except urllib.error.HTTPError as error:
         body = error.read().decode('utf-8', 'replace')[:400]
+        # PGRST202: the server has no such function. Only a caller that has
+        # a meaning for "not on this server yet" asks for None back.
+        if missing_ok and error.code in (400, 404) and 'PGRST202' in body:
+            return None
         sys.exit('%s failed: %s %s' % (fn, error.code, body))
+
+
+def pages_need_their_own_yes(ref, key):
+    """True on a server where every public_musicians row is a page's own yes.
+
+    Migration 0414 (CoLabRoom-Flutter) gives a person's page here its own
+    switch in the app, off until they turn it on, and keeps each page that
+    was up before it as a standing yes at the same address while its person
+    stays listed. On that server the database decides which pages exist. An
+    older server has no such function: then the 10 November list decides,
+    as before, so applying 0414 before or after this file never puts up a
+    page nobody said yes to and never takes one down.
+    """
+    return rpc(ref, key, 'web_pages_need_their_own_yes', {},
+               missing_ok=True) is True
 
 
 def slug(text, unique):
@@ -169,7 +188,7 @@ HEAD = """<!DOCTYPE html>
 FOOT = """
 </main>
 <footer class="no-print">
-    <span>CoLabRoom · Where music lives. · A songwriting and band app for musicians. · <a href="/child-safety.html">Child safety</a> · © 2026 <a href="https://decibelzerollc.com">Decibel Zero LLC</a></span>
+    <span>CoLabRoom · Where music lives. · A songwriting and band app for musicians. · <a href="/child-safety.html">Child safety</a> · <a href="/meeting-safely.html">Meeting safely</a> · <a href="/take-it-down.html">Remove an intimate image</a> · © 2026 <a href="https://decibelzerollc.com">Decibel Zero LLC</a></span>
     <span class="sp"></span>
     <a href="/#beta">Account deletion</a>
     <a href="/privacy.html">Privacy</a>
@@ -268,7 +287,7 @@ def postal_address(city):
     return {'@type': 'PostalAddress', 'addressLocality': city}
 
 
-def musician_page(row):
+def musician_page(row, searchable=True):
     name = row.get('display_name') or 'Somebody'
     plays = [p for p in (row.get('plays') or []) if p]
     sounds = [s for s in (row.get('sounds_like') or []) if s]
@@ -332,7 +351,7 @@ def musician_page(row):
         url=url,
         og_type='profile',
         schema=schema,
-        robots='',
+        robots='' if searchable else NOINDEX,
     )
 
 
@@ -374,15 +393,22 @@ def sweep(site, folder, keep):
 
 
 # Paused 10 November 2026: no new musician pages until the app asks for one
-# separately. See the file itself for why.
+# separately. See the file itself for why. On a server with migration 0414
+# the app asks, and this list no longer picks pages (pages_need_their_own_yes);
+# while the file exists every person's page still stays out of search.
 KEPT_MUSICIANS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                               'musician_pages_kept.txt')
+# The same file, for tests that swap KEPT_MUSICIANS for a scratch one.
+KEPT_MUSICIANS_REAL = KEPT_MUSICIANS
 
 
 # The hold stops NEW people's pages. The pages that stay are in search again
 # since 18 November 2026 (the owner's decision, with the written yes of the
 # person the other page is about): no robots tag, and each is listed in
-# sitemap-pages.xml. NOINDEX stays here for the day a page must come out.
+# sitemap-pages.xml. A page made by its own yes on a server with 0414 stays
+# out of search while this file exists: the app's switch says only "Anybody
+# can open it", with no search clause (lib/domain/public_by_default.dart), so
+# it carries NOINDEX and is left out of sitemap-pages.xml.
 NOINDEX = '\n<meta name="robots" content="noindex">'
 
 
@@ -412,6 +438,7 @@ def main():
     if not os.path.isdir(site):
         sys.exit('SITE_DIR %s is not a directory' % site)
     kept, held = kept_musicians(), 0
+    by_yes = pages_need_their_own_yes(ref, key)
 
     songs = rpc(ref, key, 'public_songs', {'in_limit': 2000, 'in_offset': 0})
     people = rpc(ref, key, 'public_musicians',
@@ -429,13 +456,16 @@ def main():
             written += 1
 
     for row in people:
-        url, markup = musician_page(row)
+        url, _ = musician_page(row)
         relative = url[len(ORIGIN) + 1:]
-        if relative not in kept:
+        if not by_yes and relative not in kept:
             held += 1
             continue
+        searchable = relative in kept or not people_pages_held()
+        url, markup = musician_page(row, searchable=searchable)
         keep_people.add(relative)
-        urls.append(url)
+        if searchable:
+            urls.append(url)
         if write(site, url, markup):
             written += 1
 
@@ -461,7 +491,10 @@ def main():
 
     print('songs: %d  musicians: %d  written: %d  removed: %d'
           % (len(songs), len(people), written, removed))
-    print('held: %d (waiting for the web-page choice)' % held)
+    if by_yes:
+        print('people: by their own yes')
+    else:
+        print('held: %d (waiting for the web-page choice)' % held)
     if not urls and not keep_people:
         print('nothing to publish yet — no song is on the showcase and '
               'nobody discoverable has said what they play')
