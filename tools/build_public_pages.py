@@ -469,6 +469,11 @@ def main():
         if write(site, url, markup):
             written += 1
 
+    # The ShowRoom: nothing while it is closed (its own lock, in the
+    # database), and every page of it taken down if it closes again.
+    import build_showroom
+    urls += build_showroom.publish(ref, key, site)
+
     removed = sweep(site, 'song', keep_songs) + \
         sweep(site, 'musician', keep_people)
 

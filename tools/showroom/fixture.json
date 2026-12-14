@@ -1,0 +1,519 @@
+{
+ "_note": "Made up for review: every person, band, title and price here is invented. No real artist, lyric or recording. The preview is a quiet synthetic chord made by build_showroom.py.",
+ "songs": [
+  {
+   "id": "5a1ec101-0000-4000-8000-000000000001",
+   "title": "Lantern Weather",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Ada Quillfeather",
+     "wrote": true,
+     "played": true
+    },
+    {
+     "name": "Bram Tinderbox",
+     "wrote": false,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "warm",
+    "hopeful",
+    "slow"
+   ],
+   "suits": [
+    "weddings",
+    "family"
+   ],
+   "vocals": "sung",
+   "seconds": 154,
+   "tempo_bpm": 78,
+   "musical_key": "D major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 2500
+    },
+    "own": {
+     "mode": "price",
+     "cents": 2500
+    },
+    "client": {
+     "mode": "price",
+     "cents": 2500
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-20",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec102-0000-4000-8000-000000000002",
+   "title": "Copper Ferry",
+   "kind": "beat",
+   "people": [
+    {
+     "name": "Kit Marrowby",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "driving",
+    "bold"
+   ],
+   "suits": [
+    "brand",
+    "sport"
+   ],
+   "vocals": "instrumental",
+   "seconds": 92,
+   "tempo_bpm": 124,
+   "musical_key": "A minor",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 4000
+    },
+    "own": {
+     "mode": "price",
+     "cents": 4000
+    },
+    "client": {
+     "mode": "price",
+     "cents": 4000
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-19",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec103-0000-4000-8000-000000000003",
+   "title": "Orchard Hours",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Nell Featherstone",
+     "wrote": true,
+     "played": true
+    },
+    {
+     "name": "Otto Gravelpit",
+     "wrote": true,
+     "played": false
+    },
+    {
+     "name": "Pia Underhay",
+     "wrote": false,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "gentle",
+    "dreamy"
+   ],
+   "suits": [
+    "documentary",
+    "travel",
+    "film"
+   ],
+   "vocals": "both",
+   "seconds": 211,
+   "tempo_bpm": 92,
+   "musical_key": "G major",
+   "prices": {
+    "study": {
+     "mode": "free"
+    },
+    "own": {
+     "mode": "free"
+    },
+    "client": {
+     "mode": "free"
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-18",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec104-0000-4000-8000-000000000004",
+   "title": "Porch Light Static",
+   "kind": "song",
+   "people": [
+    {
+     "name": "The Kettle Lanterns",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "restless",
+    "dark"
+   ],
+   "suits": [
+    "film"
+   ],
+   "vocals": "sung",
+   "seconds": 187,
+   "tempo_bpm": 101,
+   "musical_key": "E minor",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 500
+    },
+    "own": {
+     "mode": "price",
+     "cents": 1500
+    },
+    "client": {
+     "mode": "price",
+     "cents": 6000
+    }
+   },
+   "ask_on": false,
+   "listed_at": "2027-01-17",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec105-0000-4000-8000-000000000005",
+   "title": "Rooftop Morning",
+   "kind": "beat",
+   "people": [
+    {
+     "name": "Sol Bramblewick",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "sunny",
+    "bright"
+   ],
+   "suits": [
+    "travel",
+    "kids",
+    "podcast"
+   ],
+   "vocals": "instrumental",
+   "seconds": 64,
+   "tempo_bpm": 96,
+   "musical_key": "C major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 1500
+    },
+    "own": {
+     "mode": "price",
+     "cents": 1500
+    },
+    "client": {
+     "mode": "price",
+     "cents": 1500
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-16",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec106-0000-4000-8000-000000000006",
+   "title": "Harbour Steps",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Juno Pebbleton",
+     "wrote": true,
+     "played": true
+    },
+    {
+     "name": "Gus Windlass",
+     "wrote": false,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "tender",
+    "calm"
+   ],
+   "suits": [
+    "weddings",
+    "church"
+   ],
+   "vocals": "sung",
+   "seconds": 238,
+   "tempo_bpm": 68,
+   "musical_key": "F major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 9900
+    },
+    "own": {
+     "mode": "price",
+     "cents": 9900
+    },
+    "client": {
+     "mode": "price",
+     "cents": 9900
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-15",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec107-0000-4000-8000-000000000007",
+   "title": "Signal Field",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Hollis Driftmoor",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "big",
+    "hopeful"
+   ],
+   "suits": [
+    "sport",
+    "brand"
+   ],
+   "vocals": "both",
+   "seconds": 176,
+   "tempo_bpm": 132,
+   "musical_key": "B♭ major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 2500
+    },
+    "own": {
+     "mode": "price",
+     "cents": 2500
+    },
+    "client": {
+     "mode": "price",
+     "cents": 2500
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-14",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec108-0000-4000-8000-000000000008",
+   "title": "Velvet Compass",
+   "kind": "beat",
+   "people": [
+    {
+     "name": "Quin Lowmeadow",
+     "wrote": true,
+     "played": true
+    },
+    {
+     "name": "Rue Saltmarsh",
+     "wrote": false,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "dreamy",
+    "slow"
+   ],
+   "suits": [
+    "podcast",
+    "documentary"
+   ],
+   "vocals": "instrumental",
+   "seconds": 128,
+   "tempo_bpm": 84,
+   "musical_key": "D minor",
+   "prices": {
+    "study": {
+     "mode": "free"
+    },
+    "own": {
+     "mode": "free"
+    },
+    "client": {
+     "mode": "free"
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-13",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec109-0000-4000-8000-000000000009",
+   "title": "Window Seat",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Esme Thistlecombe",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "quiet",
+    "warm"
+   ],
+   "suits": [
+    "family",
+    "travel"
+   ],
+   "vocals": "sung",
+   "seconds": 143,
+   "tempo_bpm": 88,
+   "musical_key": "A major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 1000
+    },
+    "own": {
+     "mode": "price",
+     "cents": 1000
+    },
+    "client": {
+     "mode": "price",
+     "cents": 1000
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-12",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec10a-0000-4000-8000-00000000000a",
+   "title": "Tidal Drive",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Finn Ashgrove",
+     "wrote": true,
+     "played": true
+    },
+    {
+     "name": "Cleo Merriwether",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "driving",
+    "bright"
+   ],
+   "suits": [
+    "travel",
+    "sport"
+   ],
+   "vocals": "sung",
+   "seconds": 199,
+   "tempo_bpm": 118,
+   "musical_key": "E major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 3500
+    },
+    "own": {
+     "mode": "price",
+     "cents": 3500
+    },
+    "client": {
+     "mode": "price",
+     "cents": 3500
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-11",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec10b-0000-4000-8000-00000000000b",
+   "title": "Kettle Song",
+   "kind": "song",
+   "people": [
+    {
+     "name": "Ines Hollowbrook",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "gentle"
+   ],
+   "suits": [
+    "kids",
+    "family"
+   ],
+   "vocals": "sung",
+   "seconds": 47,
+   "tempo_bpm": 104,
+   "musical_key": "C major",
+   "prices": {
+    "study": {
+     "mode": "free"
+    },
+    "own": {
+     "mode": "free"
+    },
+    "client": {
+     "mode": "free"
+    }
+   },
+   "ask_on": true,
+   "listed_at": "2027-01-10",
+   "preview_url": "/showroom/fixture-preview.wav"
+  },
+  {
+   "id": "5a1ec10c-0000-4000-8000-00000000000c",
+   "title": "Meadow Line",
+   "kind": "beat",
+   "people": [
+    {
+     "name": "Milo Fennick",
+     "wrote": true,
+     "played": true
+    }
+   ],
+   "feel_words": [
+    "calm",
+    "warm"
+   ],
+   "suits": [
+    "church",
+    "documentary"
+   ],
+   "vocals": "instrumental",
+   "seconds": 255,
+   "tempo_bpm": 72,
+   "musical_key": "G major",
+   "prices": {
+    "study": {
+     "mode": "price",
+     "cents": 2000
+    },
+    "own": {
+     "mode": "price",
+     "cents": 2000
+    },
+    "client": {
+     "mode": "price",
+     "cents": 2000
+    }
+   },
+   "ask_on": false,
+   "listed_at": "2027-01-09",
+   "preview_url": "/showroom/fixture-preview.wav"
+  }
+ ]
+}

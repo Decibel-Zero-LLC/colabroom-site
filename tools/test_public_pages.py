@@ -279,6 +279,10 @@ class NewPeoplePagesArePausedTest(unittest.TestCase):
         if fn == 'web_pages_need_their_own_yes':
             self.assertTrue(missing_ok, 'an older server must not stop the run')
             return self.by_yes
+        if fn == 'showroom_state':
+            # A server without the ShowRoom (0680): closed, and the run goes on.
+            self.assertTrue(missing_ok, 'a server without the ShowRoom must not stop the run')
+            return None
         return {'public_songs': [], 'public_musicians': self.people}[fn]
 
     def row(self, unique, name, city='Townsville'):

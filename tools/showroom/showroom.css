@@ -1,0 +1,270 @@
+/* The ShowRoom: the list, a song's page and the client page.
+   The site's own colours, type and fog (site.css, chrome.css, support.css);
+   nothing here adds a colour. Gold is kept for money, as in the app. */
+@media screen {
+  .showroom-page .page { max-width: 52rem; }
+  .showroom-page .page.sr-list { max-width: 60rem; }
+  .showroom-page .page > h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    margin-top: .5rem;
+  }
+  .showroom-page .eyebrow { margin: 0; font: 500 .75rem/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .showroom-page .eyebrow a { color: var(--cyan); text-decoration: none; }
+  .showroom-page .eyebrow a:hover { text-decoration: underline; }
+  .showroom-page .lede { color: var(--body); font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.5; }
+  .showroom-page h2 {
+    font: 600 clamp(1.125rem, 1rem + .5vw, 1.375rem)/1.3 var(--display);
+    letter-spacing: -.02em;
+    color: var(--text);
+    margin: 0 0 1rem;
+  }
+  .showroom-page :is(a, button, select, input, textarea, summary):focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+  .showroom-page [hidden] { display: none !important; }
+
+  /* Play: one round button, the same on a row and on a song's page. */
+  .sr-play {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff2e;
+    border-radius: 50%;
+    background: #ffffff08;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .sr-play:hover { border-color: var(--cyan); color: var(--cyan); }
+  .sr-play[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--ink); }
+  .sr-play-icon {
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border-style: solid;
+    border-width: 7px 0 7px 12px;
+    border-color: transparent transparent transparent currentColor;
+  }
+  .sr-play[aria-pressed="true"] .sr-play-icon {
+    width: 12px;
+    height: 14px;
+    margin: 0;
+    border: 0;
+    border-inline: 4px solid currentColor;
+  }
+
+  /* A song's page */
+  .sr-by { margin-top: .25rem; }
+  .sr-listen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 2.25rem;
+  }
+  .sr-listen .sr-play { width: 64px; height: 64px; }
+  .sr-listen .sr-play-icon { border-width: 10px 0 10px 17px; margin-left: 5px; }
+  .sr-listen .sr-play[aria-pressed="true"] .sr-play-icon { width: 16px; height: 20px; margin: 0; border-inline-width: 5px; }
+  .sr-listen-text { flex: 1 1 14rem; min-width: 0; }
+  .sr-sum { color: var(--text); font: 500 1.0625rem/1.45 var(--display); }
+  .sr-meta { color: var(--muted); font: 400 .8125rem/1.6 var(--mono); letter-spacing: .04em; margin-top: .2rem; }
+  .sr-audio { width: 100%; }
+  .sr-enhanced .sr-audio { display: none; }
+  .sr-progress {
+    flex: 1 1 100%;
+    height: 3px;
+    border-radius: 3px;
+    background: #ffffff1a;
+    overflow: hidden;
+  }
+  .sr-progress i { display: block; height: 100%; width: 0; background: var(--cyan); }
+
+  .sr-buy {
+    margin-top: 2.25rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background: #0b121bcc;
+  }
+  .sr-price { color: var(--gold); font: 600 clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem)/1.1 var(--display); letter-spacing: -.03em; }
+  .sr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.1rem; }
+  .sr-actions:empty { display: none; }
+  .showroom-page .sr-actions .cta { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font: 600 .9375rem/1.3 var(--display); }
+  .sr-use { min-width: 8rem; }
+  .sr-save {
+    min-height: 44px;
+    padding: .55rem .9rem;
+    border: 1px solid #ffffff27;
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--body);
+    font: 500 .875rem/1.3 var(--display);
+    cursor: pointer;
+  }
+  .sr-save:hover { border-color: var(--cyan); color: var(--text); }
+  .sr-save[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+  .sr-uses { margin-top: 1rem; }
+  .sr-uses summary { cursor: pointer; color: var(--cyan); font: 500 .9375rem/1.5 var(--display); min-height: 44px; display: flex; align-items: center; }
+  .sr-uses dl, .sr-facts { margin: .5rem 0 0; }
+  .sr-uses dl > div, .sr-facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .65rem;
+    border-top: 1px solid var(--line-soft, var(--line));
+  }
+  .sr-uses dt, .sr-facts dt { color: var(--muted); font: 400 .9375rem/1.5 var(--display); }
+  .sr-uses dd, .sr-facts dd { margin: 0; color: var(--text); font: 500 .9375rem/1.5 var(--display); text-align: right; }
+  .sr-uses dd { color: var(--gold); }
+
+  .sr-licence, .sr-about { margin-top: 3rem; }
+  .sr-licence ul, .sr-people { list-style: none; margin: 0; padding: 0; }
+  .sr-licence li {
+    position: relative;
+    padding: .6rem 0 .6rem 1.4rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .sr-licence li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.15rem;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--cyan);
+    opacity: .7;
+  }
+  .sr-credit { display: block; margin-top: .4rem; color: var(--text); font-style: italic; quotes: none; }
+  .sr-people { margin-top: 1.5rem; }
+  .sr-people li {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding-block: .65rem;
+    border-top: 1px solid var(--line-soft, var(--line));
+    font-family: var(--display);
+  }
+  .sr-people b { color: var(--text); font-weight: 500; }
+  .sr-people span { color: var(--muted); font-size: .9375rem; }
+  .sr-gone { margin-top: 2rem; color: var(--text); font: 500 1.125rem/1.5 var(--display); }
+  .sr-back { margin-top: 3rem; font-family: var(--display); }
+
+  /* The list */
+  .sr-find { margin-top: 2.5rem; }
+  .sr-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem .6rem;
+    color: var(--text);
+    font: 500 clamp(1.25rem, 1.05rem + .9vw, 1.75rem)/1.6 var(--display);
+    letter-spacing: -.02em;
+    max-width: none;
+  }
+  .sr-sentence :is(select, input) {
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 .15rem;
+    border: 0;
+    border-bottom: 2px solid var(--cyan);
+    border-radius: 0;
+    background: transparent;
+    color: var(--cyan);
+    font: inherit;
+    letter-spacing: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .sr-sentence select { cursor: pointer; padding-right: 1.1rem; background: linear-gradient(45deg, transparent 50%, var(--cyan) 50%) right .2rem center / .4rem .4rem no-repeat; }
+  .sr-sentence select option { background: var(--surface); color: var(--text); }
+  .sr-sentence input { width: 11ch; }
+  .sr-sentence input::placeholder { color: #62d9f38c; opacity: 1; }
+  .sr-filter { margin-top: 1.25rem; }
+  .sr-filter > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 1px solid #ffffff27;
+    border-radius: 999px;
+    color: var(--text);
+    font: 500 .875rem/1.3 var(--display);
+    cursor: pointer;
+    list-style: none;
+  }
+  .sr-filter > summary::-webkit-details-marker { display: none; }
+  .sr-filter > summary::after { content: '+'; color: var(--cyan); }
+  .sr-filter[open] > summary::after { content: '\2212'; }
+  .sr-filter-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background: #0b121bcc;
+  }
+  .sr-filter-body label { display: grid; gap: .35rem; color: var(--muted); font: 500 .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .sr-filter-body select, .sr-client textarea {
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid #425969;
+    border-radius: .5rem;
+    background: var(--ink);
+    color: var(--text);
+    font: 400 1rem/1.4 var(--display);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .sr-rows { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .sr-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .25rem 1rem;
+    padding-block: .9rem;
+    border-top: 1px solid var(--line-soft, var(--line));
+  }
+  .sr-row:last-child { border-bottom: 1px solid var(--line-soft, var(--line)); }
+  .sr-row > .sr-play[hidden] + .sr-row-main { grid-column: 1 / 3; }
+  .sr-row-main { display: grid; gap: .1rem; min-width: 0; color: inherit; text-decoration: none; padding-block: .15rem; }
+  .sr-row-main b { color: var(--text); font: 600 1.0625rem/1.35 var(--display); letter-spacing: -.01em; }
+  .sr-row-main:hover b { color: var(--cyan); }
+  .sr-row-by { color: var(--body); font: 400 .9375rem/1.4 var(--display); }
+  .sr-row-meta { color: var(--muted); font: 400 .8125rem/1.5 var(--mono); }
+  .sr-row-price { color: var(--gold); font: 600 1rem/1.3 var(--display); white-space: nowrap; text-align: right; }
+  .sr-row .sr-save { min-width: 0; }
+  .sr-empty { margin-top: 2rem; color: var(--text); font-family: var(--display); }
+  .sr-more-wrap { margin-top: 1.5rem; text-align: center; }
+
+  .sr-saved { margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: .8rem; background: #0b121bcc; }
+  .sr-saved .sr-rows { margin-top: 0; }
+  .sr-client { display: grid; gap: .5rem; margin-top: 1.25rem; }
+  .sr-client label { color: var(--muted); font: 500 .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .sr-client textarea { width: 100%; resize: vertical; }
+  .sr-client-link { font-family: var(--display); }
+  .sr-shared { color: var(--body); font-family: var(--display); min-height: 1.5em; }
+
+  @media (max-width: 34rem) {
+    .sr-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .sr-row-price { grid-column: 2; grid-row: 2; text-align: left; }
+    .sr-row .sr-save { grid-column: 3; grid-row: 1 / 3; }
+    .sr-sentence input { width: 100%; flex: 1 1 100%; }
+    .sr-filter-body label { flex: 1 1 100%; }
+    .sr-filter-body select { width: 100%; }
+    .sr-actions .cta, .sr-actions .sr-save { flex: 1 1 auto; }
+  }
+}
+@media print {
+  .sr-play, .sr-save, .sr-find, .sr-actions, .sr-saved, .sr-more-wrap { display: none !important; }
+}
