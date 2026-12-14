@@ -425,7 +425,7 @@ class RankingTest(unittest.TestCase):
     def test_the_same_question_gives_the_same_order_whatever_order_songs_arrive_in(self):
         songs = self.entries()
         for ask in (self.ask(), self.ask(words=['warm']), self.ask(**{'for': 'weddings', 'len': 120}),
-                    self.ask(sort='price'), self.ask(sort='short', kind='beat')):
+                    self.ask(sort='new'), self.ask(sort='short', kind='beat')):
             with self.subTest(ask=ask):
                 first = self.rank(songs, ask)
                 self.assertEqual(first, self.rank(list(reversed(songs)), ask))
@@ -453,8 +453,18 @@ class RankingTest(unittest.TestCase):
             self.assertEqual(by_k[k]['kind'], 'beat')
         for k in self.rank(songs, self.ask(v='sung')):
             self.assertIn(by_k[k]['v'], ('sung', 'both'))
-        prices = [by_k[k]['c'] for k in self.rank(songs, self.ask(sort='price'))]
-        self.assertEqual(prices, sorted(prices))
+        for k in self.rank(songs, self.ask(price='2500')):
+            self.assertLessEqual(by_k[k]['c'], 2500)
+
+    def test_money_never_orders_the_list(self):
+        songs = self.entries()
+        # Asking to order by price gets Best fit, the same as asking nothing.
+        self.assertEqual(self.rank(songs, self.ask(sort='price')), self.rank(songs, self.ask()))
+        script = (ROOT / 'tools' / 'showroom' / 'showroom.js').read_text(encoding='utf-8')
+        self.assertNotIn('price: ORDER', script)
+        files, _, _ = showroom.render(fixture_rows(), indexable=False, selling=False)
+        self.assertNotIn('Lowest price', files['showroom/index.html'])
+        self.assertNotIn('value="price">', files['showroom/index.html'].split('name="sort"')[1].split('</select>')[0])
 
 
 if __name__ == '__main__':

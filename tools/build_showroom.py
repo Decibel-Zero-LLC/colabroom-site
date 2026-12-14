@@ -470,7 +470,7 @@ def list_page(songs, *, robots, config=''):
         <div class="sr-filter-body">
           <label>Voice <select name="v"><option value="">Any</option><option value="sung">Sung</option><option value="instrumental">Instrumental</option></select></label>
           <label>Price <select name="price"><option value="">Any</option><option value="free">Free with credit</option><option value="2500">Up to $25</option><option value="10000">Up to $100</option></select></label>
-          <label>Order <select name="sort"><option value="fit">Best fit</option><option value="new">Newest</option><option value="short">Shortest</option><option value="price">Lowest price</option></select></label>
+          <label>Order <select name="sort"><option value="fit">Best fit</option><option value="new">Newest</option><option value="short">Shortest</option></select></label>
         </div>
       </details>
     </form>

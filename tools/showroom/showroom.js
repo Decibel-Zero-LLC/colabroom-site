@@ -223,8 +223,7 @@
   var ORDER = {
     newest: function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : (a.k < b.k ? -1 : 1); },
     fit: function (a, b) { return (b._fit - a._fit) || ORDER.newest(a, b); },
-    short: function (a, b) { return ((a.s || 1e9) - (b.s || 1e9)) || ORDER.newest(a, b); },
-    price: function (a, b) { return (a.c - b.c) || ORDER.newest(a, b); }
+    short: function (a, b) { return ((a.s || 1e9) - (b.s || 1e9)) || ORDER.newest(a, b); }
   };
 
   function rank(songs, ask) {
@@ -235,7 +234,8 @@
       if (score < 0) return;
       found.push(Object.assign({ _fit: score }, song));
     });
-    var by = { fit: ORDER.fit, new: ORDER.newest, short: ORDER.short, price: ORDER.price }[ask.sort] || ORDER.fit;
+    // Price is a ceiling (a filter), never an order: money never orders a list.
+    var by = { fit: ORDER.fit, new: ORDER.newest, short: ORDER.short }[ask.sort] || ORDER.fit;
     return found.sort(by);
   }
   window.ShowRoomRank = rank;
