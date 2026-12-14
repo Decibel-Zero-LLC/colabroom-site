@@ -288,8 +288,14 @@ def song_page(song, *, robots, selling, config=''):
     else:
         description += ' Use it in your project from %s.' % dollars(song['cents'])
 
-    offers = [{'@type': 'Offer', 'name': u['words'], 'price': '%d.%02d' % divmod(u['cents'], 100),
-               'priceCurrency': 'USD', 'eligibleRegion': 'US', 'url': url} for u in song['uses']]
+    def offer(cents, name=None):
+        found = {'@type': 'Offer', 'price': '%d.%02d' % divmod(cents, 100),
+                 'priceCurrency': 'USD', 'eligibleRegion': 'US', 'url': url}
+        if name:
+            found['name'] = name
+        return found
+    offers = [offer(song['cents'])] if song['one_price'] else \
+        [offer(u['cents'], u['words']) for u in song['uses']]
     recording = {
         '@type': 'MusicRecording',
         'name': song['title'],
@@ -371,7 +377,7 @@ def song_page(song, *, robots, selling, config=''):
       <h2 id="licence-{k}">Use it in your project</h2>
       <ul>
         <li>Put it in one project of yours, or one you make for a client: a video, film, podcast, stream, wedding film, or a school or church piece.</li>
-        <li>Online anywhere, for good. Earning from it is fine.</li>
+        <li>Online anywhere, for good. You can earn from it.</li>
         <li>Not for TV, cinema, radio, games or paid ads, and not for releasing as music or making a new song from it.</li>
         {credit}
         <li>The {kind} stays theirs. Others can use it too.</li>
