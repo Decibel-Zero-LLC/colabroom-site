@@ -184,7 +184,7 @@
   }
   .sr-sentence select { cursor: pointer; padding-right: 1.1rem; background: linear-gradient(45deg, transparent 50%, var(--cyan) 50%) right .2rem center / .4rem .4rem no-repeat; }
   .sr-sentence select option { background: var(--surface); color: var(--text); }
-  .sr-sentence input { width: 11ch; }
+  .sr-sentence input { width: 20ch; }
   .sr-sentence input::placeholder { color: #62d9f38c; opacity: 1; }
   .sr-filter { margin-top: 1.25rem; }
   .sr-filter > summary {
