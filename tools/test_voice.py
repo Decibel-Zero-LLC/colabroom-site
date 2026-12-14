@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 OUTSIDE = {'terms.html', 'privacy.html', 'child-safety.html', 'copyright.html',
            'take-it-down.html', 'meeting-safely.html', 'test.html', 'parent-yes.html',
-           'google9d25000efa91451c.html'}
+           'google9d25000efa91451c.html',
+           # colabroom.com/show: only sends a screen on to the app's page.
+           'show.html'}
 
 
 def outside(name):

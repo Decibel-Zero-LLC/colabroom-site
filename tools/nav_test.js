@@ -63,6 +63,10 @@ const OUTSIDE = new Set([
   // '#'. Like the door it carries no nav, footer, atmosphere or counter, so
   // nothing on it can carry the key anywhere else.
   'parent-yes.html',
+  // colabroom.com/show: the address the app tells people to type on a TV. It
+  // only sends the screen on to app.colabroom.com/show, so it carries no nav,
+  // footer or atmosphere; noindex, in no sitemap.
+  'show.html',
 ]);
 
 async function pages(folder = '') {
