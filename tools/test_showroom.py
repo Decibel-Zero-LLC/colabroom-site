@@ -133,14 +133,14 @@ class ClosedTest(unittest.TestCase):
     def test_opening_is_the_one_setting(self):
         urls = self.publish(Server({'open': True, 'selling': False}, db_rows()))
         songs = sorted(p.parent.name for p in (self.site / 'showroom').glob('*/index.html')
-                       if p.parent.name != 'for')
+                       if p.parent.name not in showroom.NEVER_SEARCHED)
         self.assertEqual(len(songs), len(fixture_rows()))
         self.assertEqual(len(urls), len(songs) + 1)
         self.assertIn('https://colabroom.com/showroom/', urls)
         for path in (self.site / 'showroom').rglob('*.html'):
             markup = path.read_text(encoding='utf-8')
             with self.subTest(page=str(path.relative_to(self.site))):
-                if path.parent.name == 'for':
+                if path.parent.name in showroom.NEVER_SEARCHED:
                     # A client's picks are never in search.
                     self.assertIn(showroom.NOINDEX.strip(), markup)
                 else:
@@ -187,7 +187,7 @@ class FixtureTest(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 songs = showroom.build_fixture(str(FIXTURE), out, count=20, selling=True)
             pages = list((Path(out) / 'showroom').rglob('*.html'))
-            self.assertEqual(len(pages), len(songs) + 2)
+            self.assertEqual(len(pages), len(songs) + 1 + len(showroom.NEVER_SEARCHED))
             for page in pages:
                 with self.subTest(page=page.name):
                     self.assertIn('<meta name="robots" content="noindex">',
@@ -218,9 +218,10 @@ class PagesTest(unittest.TestCase):
         cls.pages = html_files(cls.files)
 
     def test_one_page_per_song_the_list_and_the_client_page(self):
-        self.assertEqual(len(self.pages), len(self.songs) + 2)
+        self.assertEqual(len(self.pages), len(self.songs) + 1 + len(showroom.NEVER_SEARCHED))
         self.assertIn('showroom/index.html', self.pages)
-        self.assertIn('showroom/for/index.html', self.pages)
+        for name in showroom.NEVER_SEARCHED:
+            self.assertIn('showroom/%s/index.html' % name, self.pages)
 
     def test_accessibility_basics_on_every_page(self):
         for name, markup in self.pages.items():
@@ -469,3 +470,96 @@ class RankingTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BuyPagesTest(unittest.TestCase):
+    """Use it, Your licence and Check a licence (slices 11, 13, 14): drawn
+    whole, never in search, and sending nothing until the page's settings
+    name where. Use it always sends the buyer's country (fixer 9c)."""
+
+    ALLOWED = {'action', 'song', 'use', 'seen_cents', 'project', 'name', 'company', 'town',
+               'email', 'adult', 'licence', 'credit', 'country'}
+    SONG = {'id': '6f1c2a3b-0000-4000-8000-000000000001', 'c': 2500, 'one': True, 't': 'Night Song'}
+    FORM = {'use': 'client', 'project': 'Our film', 'name': 'Ana', 'company': '', 'town': 'Tulsa',
+            'email': 'ana@example.com', 'country': 'US', 'adult': True, 'licence': True, 'credit': False}
+
+    def run_js(self, call):
+        script = (ROOT / 'tools' / 'showroom' / 'showroom-buy.js').read_text(encoding='utf-8')
+        harness = ('var window = globalThis; var document = {body: null, querySelector: function () '
+                   '{ return null; }};\n' + script + '\nprocess.stdout.write(JSON.stringify(' + call + '));')
+        run = subprocess.run(['node', '-e', harness], capture_output=True, text=True, timeout=30)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout)
+
+    def buy(self, form, song):
+        return self.run_js('window.ShowRoomBuy.buyRequest(%s, %s)' % (json.dumps(form), json.dumps(song)))
+
+    def test_the_three_pages_are_built_never_searched_and_closed_without_settings(self):
+        files, urls, _ = showroom.render(fixture_rows(), indexable=True, selling=True)
+        for name in ('use', 'licence', 'check'):
+            markup = files['showroom/%s/index.html' % name]
+            with self.subTest(page=name):
+                self.assertIn(showroom.NOINDEX.strip(), markup)
+                self.assertNotIn('/showroom/%s/' % name, ' '.join(urls))
+                self.assertIn('/showroom/showroom-buy.js', markup)
+                self.assertNotIn('data-buy=', markup)
+                self.assertNotIn('data-licence=', markup)
+        use = files['showroom/use/index.html']
+        self.assertIn('Buying opens later.', use)
+        self.assertRegex(use, r'<form class="sr-buy"[^>]*\bhidden\b')
+        self.assertIn('showroom/showroom-buy.js', files)
+
+    def test_the_checkout_is_named_only_while_selling_is_on(self):
+        off = showroom.check_config('ref', 'key', selling=False)
+        on = showroom.check_config('ref', 'key', selling=True)
+        self.assertNotIn('data-buy', off)
+        self.assertIn('data-buy="https://ref.supabase.co/functions/v1/showroom-checkout"', on)
+        for config in (off, on):
+            self.assertIn('data-licence="https://ref.supabase.co/functions/v1/showroom-licence"', config)
+            self.assertIn('data-licence-check="https://ref.supabase.co/rest/v1/rpc/showroom_check"', config)
+        self.assertEqual(showroom.check_config('', ''), '')
+
+    def test_the_form_asks_where_the_buyer_is(self):
+        files, _, _ = showroom.render(fixture_rows(), indexable=False, selling=False)
+        use = files['showroom/use/index.html']
+        self.assertIn('<select name="country">', use)
+        self.assertIn('<option value="US">United States</option>', use)
+
+    def test_use_it_sends_exactly_the_checkouts_fields_and_always_the_country(self):
+        paid = self.buy(self.FORM, self.SONG)
+        self.assertEqual(set(paid), self.ALLOWED)
+        self.assertEqual(paid['action'], 'pay')
+        self.assertEqual(paid['country'], 'US')
+        self.assertEqual(paid['seen_cents'], 2500)
+        self.assertIsNone(paid['company'])
+        free = self.buy(dict(self.FORM, credit=True), dict(self.SONG, c=0))
+        self.assertEqual((free['action'], free['country'], free['credit']), ('free', 'US', True))
+
+    def test_nothing_is_sent_for_a_buyer_outside_the_us_or_an_unfinished_form(self):
+        for change, song in (({'country': 'XX'}, self.SONG), ({'country': ''}, self.SONG),
+                             ({'licence': False}, self.SONG), ({'adult': False}, self.SONG),
+                             ({'email': 'nope'}, self.SONG), ({'project': ' '}, self.SONG),
+                             ({}, dict(self.SONG, c=0)), ({}, None), ({}, dict(self.SONG, id='x'))):
+            with self.subTest(change=change, song=song):
+                answer = self.buy(dict(self.FORM, **change), song)
+                self.assertEqual(set(answer), {'said'})
+        self.assertIn('United States', self.buy(dict(self.FORM, country='XX'), self.SONG)['said'])
+
+    def test_the_answer_leads_only_to_stripes_checkout_or_the_licence_page(self):
+        link = 'a' * 43
+        cases = (({'url': 'https://checkout.stripe.com/c/pay/cs_test_abc'}, 'https://checkout.stripe.com/c/pay/cs_test_abc'),
+                 ({'url': 'https://evil.example/c/pay'}, None),
+                 ({'url': 'http://checkout.stripe.com/c'}, None),
+                 ({'url': 'https://checkout.stripe.com:8443/c'}, None),
+                 ({'licence': link}, '/showroom/licence/#' + link),
+                 ({'licence': 'short'}, None), (None, None))
+        for answer, want in cases:
+            with self.subTest(answer=answer):
+                self.assertEqual(self.run_js('window.ShowRoomBuy.nextPage(%s)' % json.dumps(answer)), want)
+
+    def test_the_licence_secret_is_never_put_in_an_address(self):
+        script = (ROOT / 'tools' / 'showroom' / 'showroom-buy.js').read_text(encoding='utf-8')
+        self.assertNotRegex(script, r'[?&]link=')
+        self.assertIn("{ action: 'read', link: link }", script)
+        # Every request but the public list goes through post(), in a body.
+        self.assertEqual(re.findall(r'fetch\(([^,]+),', script), ['url', "'/showroom/songs.json'"])

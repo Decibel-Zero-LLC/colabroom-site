@@ -515,15 +515,144 @@ def client_page(config=''):
 
 
 # ---------------------------------------------------------------------------
+# Use it, the licence and the check (slices 11, 13, 14): three pages that are
+# never in search. Each is drawn whole and does nothing until the page's own
+# settings name where to send it (config): a page built from a fixture, or
+# while selling is off, says so and sends nothing.
+# ---------------------------------------------------------------------------
+
+# The pages that are never in search and never in a sitemap.
+NEVER_SEARCHED = ('for', 'use', 'licence', 'check')
+
+BUY_SCRIPT = '<script src="/showroom/showroom-buy.js?v=%s" defer></script>' % VERSION
+
+# The buyer's country (0886, fixer 9c): sent with every Use it, and the
+# database refuses anything but US before an order or Stripe is touched.
+COUNTRIES = (('US', 'United States'), ('XX', 'Somewhere else'))
+
+
+def use_page(config=''):
+    url = ORIGIN + '/showroom/use/'
+    schema = site.json_for_script({'@context': 'https://schema.org', '@type': 'WebPage',
+                                   'name': 'Use it', 'url': url})
+    uses = ''.join('<option value="%s"%s>%s</option>' % (key, ' selected' if key == 'own' else '', e(words))
+                   for key, words in USES)
+    countries = ''.join('<option value="%s">%s</option>' % (key, e(words)) for key, words in COUNTRIES)
+    body = """
+  <article class="page sr-use-page">
+    <p class="eyebrow">ShowRoom</p>
+    <h1 class="sr-use-title">Use it</h1>
+    <p class="lede sr-use-price" aria-live="polite"></p>
+    <p class="sr-later" role="status">Buying opens later.</p>
+    <form class="sr-buy" novalidate hidden>
+      <label>How you will use it <select name="use">{uses}</select></label>
+      <label>Your project's name <input name="project" maxlength="200" required autocomplete="off"></label>
+      <label>Your name <input name="name" maxlength="200" required autocomplete="name"></label>
+      <label>Company, if any <input name="company" maxlength="200" autocomplete="organization"></label>
+      <label>Your town <input name="town" maxlength="200" required autocomplete="address-level2"></label>
+      <label>Where you are <select name="country">{countries}</select></label>
+      <label>Your email <input name="email" type="email" maxlength="320" required autocomplete="email"></label>
+      <label class="sr-tick"><input type="checkbox" name="adult"> I&#39;m an adult, or buying for a company</label>
+      <label class="sr-tick"><input type="checkbox" name="licence"> I&#39;ve read the licence and agree to it</label>
+      <label class="sr-tick sr-credit" hidden><input type="checkbox" name="credit"> I&#39;ll credit the song where people see it</label>
+      <p class="sr-said" role="alert"></p>
+      <button class="cta" type="submit">Use it</button>
+    </form>
+    <p class="sr-back"><a href="/showroom/">All songs and beats</a></p>
+  </article>
+  {script}
+""".format(uses=uses, countries=countries, script=BUY_SCRIPT)
+    return url, shell(body, title=e('Use it · ShowRoom · CoLabRoom'),
+                      description=e('Use a song from the CoLabRoom ShowRoom in your project.'),
+                      url=url, schema=schema, robots=NOINDEX, config=config)
+
+
+def licence_page(config=''):
+    """The buyer's licence: the link's secret is after the # and is sent only
+    to the licence function, never in an address."""
+    url = ORIGIN + '/showroom/licence/'
+    schema = site.json_for_script({'@context': 'https://schema.org', '@type': 'WebPage',
+                                   'name': 'Your licence', 'url': url})
+    body = """
+  <article class="page sr-licence-page">
+    <p class="eyebrow">ShowRoom</p>
+    <h1>Your licence</h1>
+    <p class="lede sr-said" role="status">Opening your licence.</p>
+    <section class="sr-held" hidden aria-label="The licence">
+      <dl class="sr-facts">
+        <div><dt>Licence</dt><dd class="sr-number"></dd></div>
+        <div><dt>Song</dt><dd class="sr-song"></dd></div>
+        <div><dt>Use</dt><dd class="sr-use"></dd></div>
+        <div><dt>Project</dt><dd class="sr-project"></dd></div>
+      </dl>
+      <p class="sr-stands"></p>
+      <h2>Your files</h2>
+      <ul class="sr-files"></ul>
+      <p><button class="cta sr-print" type="button">Print the certificate</button></p>
+      <h2>The licence's words</h2>
+      <pre class="sr-words"></pre>
+      <p>Anyone can check this licence at <a href="/showroom/check/">colabroom.com/showroom/check/</a>.</p>
+      <p>You can have your money back within 14 days if you haven&#39;t downloaded the full files. Write to us from the email you bought with.</p>
+    </section>
+    <form class="sr-again" novalidate>
+      <h2>Lost your link?</h2>
+      <label>Your email <input name="email" type="email" maxlength="320" required autocomplete="email"></label>
+      <button class="cta" type="submit">Send me new links</button>
+      <p class="sr-again-said" role="status"></p>
+    </form>
+  </article>
+  {script}
+""".format(script=BUY_SCRIPT)
+    return url, shell(body, title=e('Your licence · ShowRoom · CoLabRoom'),
+                      description=e('Your licence from the CoLabRoom ShowRoom.'),
+                      url=url, schema=schema, robots=NOINDEX, config=config)
+
+
+def check_page(config=''):
+    """Anybody: a licence's song, use, date and whether it stands. Never the
+    buyer or the price (public.showroom_check)."""
+    url = ORIGIN + '/showroom/check/'
+    schema = site.json_for_script({'@context': 'https://schema.org', '@type': 'WebPage',
+                                   'name': 'Check a licence', 'url': url})
+    body = """
+  <article class="page sr-check-page">
+    <p class="eyebrow">ShowRoom</p>
+    <h1>Check a licence</h1>
+    <form class="sr-check" novalidate>
+      <label>The licence's number <input name="number" maxlength="20" placeholder="CR-XXXX-XXXX" autocomplete="off" required></label>
+      <button class="cta" type="submit">Check</button>
+    </form>
+    <p class="lede sr-said" role="status"></p>
+    <dl class="sr-facts sr-found" hidden>
+      <div><dt>Song</dt><dd class="sr-song"></dd></div>
+      <div><dt>Use</dt><dd class="sr-use"></dd></div>
+      <div><dt>Since</dt><dd class="sr-date"></dd></div>
+    </dl>
+  </article>
+  {script}
+""".format(script=BUY_SCRIPT)
+    return url, shell(body, title=e('Check a licence · ShowRoom · CoLabRoom'),
+                      description=e('Check a licence from the CoLabRoom ShowRoom.'),
+                      url=url, schema=schema, robots=NOINDEX, config=config)
+
+
+# ---------------------------------------------------------------------------
 # Writing
 # ---------------------------------------------------------------------------
 
-def check_config(ref, key):
-    """The still-in check the pages make on load (public.showroom_still_in)."""
+def check_config(ref, key, selling=False):
+    """Where the pages send things: the still-in check every page makes on
+    load (public.showroom_still_in), the licence check and the licence
+    function; and, only while selling is on, the checkout."""
     if not ref or not key:
         return ''
-    return ' data-check="https://%s.supabase.co/rest/v1/rpc/showroom_still_in" data-key="%s"' % (
-        e(ref), e(key))
+    base = 'https://%s.supabase.co' % e(ref)
+    found = (' data-check="%s/rest/v1/rpc/showroom_still_in" data-key="%s"'
+             ' data-licence-check="%s/rest/v1/rpc/showroom_check"'
+             ' data-licence="%s/functions/v1/showroom-licence"' % (base, e(key), base, base))
+    if selling:
+        found += ' data-buy="%s/functions/v1/showroom-checkout"' % base
+    return found
 
 
 def render(rows, *, indexable, selling, preview_base=None, config=''):
@@ -553,9 +682,12 @@ def render(rows, *, indexable, selling, preview_base=None, config=''):
         urls.append(url)
     _, markup = client_page(config=config)
     files['showroom/for/index.html'] = markup
+    for name, page in (('use', use_page), ('licence', licence_page), ('check', check_page)):
+        _, markup = page(config=config)
+        files['showroom/%s/index.html' % name] = markup
     files['showroom/songs.json'] = json.dumps([search_entry(s) for s in newest(songs)],
                                               ensure_ascii=False, separators=(',', ':'))
-    for name in ('showroom.css', 'showroom.js'):
+    for name in ('showroom.css', 'showroom.js', 'showroom-buy.js'):
         with open(os.path.join(ASSETS, name), encoding='utf-8') as handle:
             files['showroom/' + name] = handle.read()
     return files, (urls if indexable else []), songs
@@ -603,7 +735,7 @@ def publish(ref, key, site_dir):
     rows = site.rpc(ref, key, 'showroom_songs', {'in_limit': 2000, 'in_offset': 0})
     base = 'https://%s.supabase.co/storage/v1/object/public/showroom-previews' % ref
     files, urls, songs = render(rows or [], indexable=True, selling=now['selling'],
-                                preview_base=base, config=check_config(ref, key))
+                                preview_base=base, config=check_config(ref, key, now['selling']))
     write_all(site_dir, files)
     print('showroom: open, %d songs' % len(songs))
     return urls
